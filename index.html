@@ -1,0 +1,2371 @@
+<!DOCTYPE html>
+<html lang="tr" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aura — Duvar Kağıtları</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+    :root {
+      color-scheme: dark;
+      --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-apple: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+      --ease-ambient: cubic-bezier(0.4, 0, 0.2, 1);
+      --dur-quick: 170ms;
+      --dur-std: 360ms;
+      --dur-slow: 640ms;
+    }
+
+    html, body {
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Inter', system-ui, sans-serif;
+      background-color: #050508;
+      color: #f5f5f7;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      letter-spacing: -0.012em;
+      scroll-behavior: smooth;
+    }
+
+    /* Çok ince film grain dokusu */
+    .noise-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.028;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-repeat: repeat;
+      background-size: 200px 200px;
+    }
+
+    /* İnce üst kaydırma ilerleme çizgisi */
+    #scrollProgress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      z-index: 45;
+      transform-origin: 0 50%;
+      transform: scaleX(0);
+      background: linear-gradient(90deg, rgba(96, 165, 250, 0.85), rgba(192, 132, 252, 0.9), rgba(45, 212, 191, 0.85));
+      opacity: 0.85;
+      pointer-events: none;
+      will-change: transform;
+    }
+
+    /* Ambient Mesh Işıkları */
+    .ambient-orb {
+      position: fixed;
+      border-radius: 9999px;
+      filter: blur(115px);
+      pointer-events: none;
+      z-index: 0;
+      will-change: transform, opacity;
+      animation: orbFloat 20s var(--ease-ambient) infinite alternate;
+    }
+    .ambient-orb-1 {
+      width: 56vw;
+      height: 56vw;
+      max-width: 720px;
+      max-height: 720px;
+      top: -22%;
+      left: -12%;
+      background: radial-gradient(circle, rgba(94, 165, 255, 0.36), rgba(88, 86, 214, 0.14) 55%, transparent 75%);
+      opacity: 0.28;
+    }
+    .ambient-orb-2 {
+      width: 52vw;
+      height: 52vw;
+      max-width: 660px;
+      max-height: 660px;
+      bottom: -24%;
+      right: -12%;
+      background: radial-gradient(circle, rgba(168, 130, 255, 0.32), rgba(45, 212, 191, 0.12) 55%, transparent 75%);
+      animation-delay: -9s;
+      animation-duration: 24s;
+      opacity: 0.24;
+    }
+    .ambient-orb-3 {
+      width: 36vw;
+      height: 36vw;
+      max-width: 480px;
+      max-height: 480px;
+      top: 38%;
+      left: 50%;
+      transform: translateX(-50%);
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.16), rgba(139, 92, 246, 0.08) 60%, transparent 78%);
+      animation-delay: -4s;
+      animation-duration: 26s;
+      opacity: 0.22;
+    }
+    @keyframes orbFloat {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(3.5vw, -2vh, 0) scale(1.06); }
+      100% { transform: translate3d(-2vw, 3.5vh, 0) scale(1.1); }
+    }
+
+    /* Canlı Nabız Noktası */
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 0.85; box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.45); }
+      50% { transform: scale(1.12); opacity: 1; box-shadow: 0 0 0 5px rgba(255, 255, 255, 0); }
+    }
+    .pulse-dot { animation: pulseDot 2.8s ease-in-out infinite; }
+    @keyframes emeraldPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.6); }
+      50% { box-shadow: 0 0 0 5px rgba(52, 211, 153, 0); }
+    }
+    .emerald-pulse { animation: emeraldPulse 2.4s ease-in-out infinite; }
+
+    /* Apple Vibrancy Glass Surfaces */
+    .glass-bar {
+      background: rgba(18, 18, 24, 0.56);
+      backdrop-filter: blur(28px) saturate(185%);
+      -webkit-backdrop-filter: blur(28px) saturate(185%);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+      transition: background-color 320ms var(--ease-apple), border-color 320ms var(--ease-apple), box-shadow 320ms var(--ease-apple);
+    }
+    .is-scrolled .glass-bar {
+      background: rgba(14, 14, 19, 0.78);
+      border-color: rgba(255, 255, 255, 0.13);
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.58), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+
+    .glass-sheet {
+      background: rgba(20, 20, 26, 0.86);
+      backdrop-filter: blur(42px) saturate(200%);
+      -webkit-backdrop-filter: blur(42px) saturate(200%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 40px 100px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+
+    .glass-pill {
+      background: rgba(24, 24, 32, 0.62);
+      backdrop-filter: blur(22px) saturate(170%);
+      -webkit-backdrop-filter: blur(22px) saturate(170%);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+    }
+
+    /* Segmented Control Kayan Aktif Hap */
+    .seg-track {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      padding: 4px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.055);
+      border: 1px solid rgba(255, 255, 255, 0.085);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.28);
+    }
+    .seg-indicator {
+      position: absolute;
+      top: 4px;
+      bottom: 4px;
+      left: 0;
+      border-radius: 9999px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(235, 236, 242, 0.92));
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 1);
+      transition: transform 420ms var(--ease-spring), width 420ms var(--ease-spring);
+      pointer-events: none;
+      z-index: 0;
+      will-change: transform, width;
+    }
+    .seg-btn {
+      position: relative;
+      z-index: 1;
+      transition: color 240ms var(--ease-apple), transform 150ms var(--ease-spring);
+    }
+    .seg-btn:active { transform: scale(0.94); }
+
+    /* Hero Giriş Stagger + Subtle Shimmer */
+    @keyframes heroFade {
+      from { opacity: 0; transform: translate3d(0, 20px, 0) scale(0.985); filter: blur(6px); }
+      to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); filter: blur(0); }
+    }
+    .hero-anim {
+      opacity: 0;
+      animation: heroFade 720ms var(--ease-spring) forwards;
+    }
+    .hero-delay-1 { animation-delay: 70ms; }
+    .hero-delay-2 { animation-delay: 150ms; }
+    .hero-delay-3 { animation-delay: 230ms; }
+    .hero-delay-4 { animation-delay: 310ms; }
+
+    /* İstatistik Hapı */
+    .stat-pill {
+      transition: transform 240ms var(--ease-spring), background-color 240ms var(--ease-apple), border-color 240ms var(--ease-apple);
+    }
+    .stat-pill:hover {
+      transform: translateY(-1px);
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.16);
+    }
+
+    /* Kart Giriş, 3D Tilt & İmleç Takip Işığı */
+    @keyframes cardEnter {
+      from {
+        opacity: 0;
+        transform: translate3d(0, 24px, 0) scale(0.96);
+        filter: blur(5px);
+      }
+      to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+        filter: blur(0);
+      }
+    }
+    .wp-card {
+      opacity: 0;
+      animation: cardEnter 580ms var(--ease-spring) forwards;
+      perspective: 1100px;
+      --mx: 50%;
+      --my: 50%;
+      --rx: 0deg;
+      --ry: 0deg;
+    }
+    .wp-tilt {
+      transform: rotateX(var(--rx)) rotateY(var(--ry)) translate3d(0, 0, 0);
+      transform-style: preserve-3d;
+      transition: transform 420ms var(--ease-spring), box-shadow 420ms var(--ease-apple);
+    }
+    .wp-card:hover .wp-tilt {
+      transition: transform 120ms ease-out, box-shadow 360ms var(--ease-apple);
+    }
+    .wp-frame {
+      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.42), inset 0 0 0 1px rgba(255, 255, 255, 0.085);
+      transition: box-shadow 420ms var(--ease-apple);
+    }
+    .wp-card:hover .wp-frame {
+      box-shadow: 0 28px 65px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    }
+    /* İmleci takip eden cam parlama */
+    .wp-glare {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(360px circle at var(--mx) var(--my), rgba(255, 255, 255, 0.16), transparent 60%);
+      transition: opacity 320ms var(--ease-apple);
+      z-index: 2;
+      mix-blend-mode: overlay;
+    }
+    .wp-card:hover .wp-glare { opacity: 1; }
+
+    /* Görsel blur-up yükleme geçişi */
+    .wp-img {
+      opacity: 0;
+      filter: blur(10px) saturate(0.85);
+      transform: scale(1.06);
+      transition: opacity 520ms var(--ease-apple), filter 620ms var(--ease-apple), transform 780ms var(--ease-spring);
+      will-change: transform, opacity, filter;
+    }
+    .wp-img.is-loaded {
+      opacity: 1;
+      filter: blur(0) saturate(1);
+      transform: scale(1);
+    }
+    .wp-card:hover .wp-img.is-loaded {
+      transform: scale(1.055);
+    }
+
+    .wp-overlay {
+      opacity: 0;
+      transform: translate3d(0, 8px, 0);
+      transition: opacity 280ms var(--ease-apple), transform 360ms var(--ease-spring);
+      z-index: 3;
+    }
+    .wp-card:hover .wp-overlay,
+    .wp-card:focus-within .wp-overlay {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+
+    /* Favori Kalp Burst Mikro Animasyonu */
+    @keyframes heartPop {
+      0% { transform: scale(1); }
+      35% { transform: scale(1.32); }
+      65% { transform: scale(0.92); }
+      100% { transform: scale(1); }
+    }
+    @keyframes heartRing {
+      0% { transform: scale(0.6); opacity: 0.75; }
+      100% { transform: scale(1.95); opacity: 0; }
+    }
+    .heart-pop { animation: heartPop 420ms var(--ease-spring); }
+    .heart-burst::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      border: 2px solid rgba(251, 113, 133, 0.85);
+      animation: heartRing 480ms var(--ease-spring) forwards;
+      pointer-events: none;
+    }
+
+    /* Buton Basım Hissi */
+    .tap-btn {
+      transition: transform 160ms var(--ease-spring), background-color 220ms var(--ease-apple), color 220ms var(--ease-apple), opacity 220ms var(--ease-apple), border-color 220ms var(--ease-apple), box-shadow 220ms var(--ease-apple);
+    }
+    .tap-btn:hover { transform: translateY(-0.5px); }
+    .tap-btn:active { transform: scale(0.94); }
+
+    /* Modal / Sheet Geçişleri */
+    .modal-backdrop {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 300ms var(--ease-apple);
+    }
+    .modal-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .modal-surface {
+      opacity: 0;
+      transform: translate3d(0, 20px, 0) scale(0.95);
+      filter: blur(4px);
+      transition: transform 440ms var(--ease-spring), opacity 300ms var(--ease-apple), filter 300ms var(--ease-apple);
+      will-change: transform, opacity;
+    }
+    .modal-backdrop.is-open .modal-surface {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+      filter: blur(0);
+    }
+    .modal-backdrop.is-closing .modal-surface {
+      opacity: 0;
+      transform: translate3d(0, 12px, 0) scale(0.965);
+      transition: transform 210ms var(--ease-exit), opacity 180ms var(--ease-exit);
+    }
+
+    /* Admin Tab Cross-fade */
+    @keyframes tabEnter {
+      from { opacity: 0; transform: translate3d(0, 8px, 0); }
+      to { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+    .tab-panel:not(.hidden) {
+      animation: tabEnter 280ms var(--ease-spring) forwards;
+    }
+
+    /* Apple Style Popover */
+    .apple-menu {
+      opacity: 0;
+      transform: translate3d(0, -8px, 0) scale(0.95);
+      transform-origin: top right;
+      pointer-events: none;
+      filter: blur(4px);
+      transition: opacity 220ms var(--ease-apple), transform 280ms var(--ease-spring), filter 220ms var(--ease-apple);
+    }
+    .apple-menu.is-open {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+      filter: blur(0);
+      pointer-events: auto;
+    }
+
+    /* Drag & Drop Glow */
+    .drop-active {
+      border-color: rgba(255, 255, 255, 0.55) !important;
+      background: rgba(255, 255, 255, 0.09) !important;
+      box-shadow: 0 0 0 4px rgba(147, 197, 253, 0.14), inset 0 0 32px rgba(147, 197, 253, 0.08);
+      transform: scale(1.012);
+    }
+
+    /* Yükleme İlerleme Çubuğu */
+    .progress-bar-fill {
+      background: linear-gradient(90deg, #60a5fa, #c084fc, #34d399);
+      background-size: 200% 100%;
+      animation: gradShift 1.6s linear infinite;
+      transition: width 320ms var(--ease-spring);
+    }
+    @keyframes gradShift {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 200% 50%; }
+    }
+
+    /* Toast */
+    .toast-item {
+      animation: toastIn 360ms var(--ease-spring) forwards;
+    }
+    @keyframes toastIn {
+      from { opacity: 0; transform: translate3d(0, 16px, 0) scale(0.94); filter: blur(4px); }
+      to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); filter: blur(0); }
+    }
+
+    /* Önizleme Ambient Renk Halesi */
+    #previewAmbientImg {
+      transition: opacity 500ms var(--ease-apple);
+    }
+
+    /* Önizleme Cihaz Çerçeveleri */
+    #previewFrameWrap {
+      transition: max-width 420ms var(--ease-spring), border-radius 420ms var(--ease-spring), box-shadow 420ms var(--ease-apple);
+    }
+    #previewFrameWrap.mode-phone {
+      max-width: 310px;
+      border-radius: 44px !important;
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.8), 0 0 0 8px rgba(28, 28, 34, 0.95), 0 0 0 9px rgba(255, 255, 255, 0.16);
+    }
+    #previewFrameWrap.mode-phone #previewImg {
+      height: 62vh;
+      max-height: 600px;
+      object-fit: cover;
+    }
+    #previewFrameWrap.mode-desktop {
+      border-radius: 20px !important;
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.78), 0 0 0 1px rgba(255, 255, 255, 0.22);
+    }
+    #previewImg.is-zoomed {
+      transform: scale(1.65);
+      cursor: zoom-out;
+    }
+
+    /* Yukarı Çık Butonu */
+    #scrollTopBtn {
+      opacity: 0;
+      transform: translate3d(0, 12px, 0) scale(0.9);
+      pointer-events: none;
+      transition: opacity 280ms var(--ease-apple), transform 340ms var(--ease-spring);
+    }
+    #scrollTopBtn.is-visible {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+      pointer-events: auto;
+    }
+
+    /* Spinner */
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .spin-slow { animation: spin 0.9s linear infinite; }
+
+    /* Empty state orb */
+    @keyframes emptyFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+    .empty-float { animation: emptyFloat 4.2s ease-in-out infinite; }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .ambient-orb, .wp-card, .hero-anim, .heart-pop, .toast-item, .pulse-dot, .emerald-pulse, .empty-float, .progress-bar-fill {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+        filter: none !important;
+      }
+      .seg-indicator, .wp-img, .wp-tilt, .wp-overlay, .modal-backdrop, .modal-surface, .apple-menu, #scrollTopBtn {
+        transition: none !important;
+      }
+      .wp-img { opacity: 1 !important; filter: none !important; transform: none !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col relative">
+
+  <!-- İnce Kaydırma İlerleme Çizgisi -->
+  <div id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Film Grain Dokusu & Ambient Mesh Işıkları -->
+  <div class="noise-overlay" aria-hidden="true"></div>
+  <div class="ambient-orb ambient-orb-1" aria-hidden="true"></div>
+  <div class="ambient-orb ambient-orb-2" aria-hidden="true"></div>
+  <div class="ambient-orb ambient-orb-3" aria-hidden="true"></div>
+
+  <!-- Yüzen Cam Üst Menü -->
+  <header id="siteHeader" class="sticky top-0 z-30 pt-4 px-4 sm:px-6 pointer-events-none">
+    <nav class="max-w-5xl mx-auto py-1.5 pl-3.5 pr-2 rounded-full glass-bar flex items-center justify-between gap-3 pointer-events-auto">
+      <button id="brandBtn" type="button" class="tap-btn flex items-center gap-2.5 shrink-0 text-left group">
+        <span class="w-8 h-8 rounded-full bg-gradient-to-br from-white to-white/80 text-black flex items-center justify-center shadow-sm transition-transform duration-500 group-hover:rotate-45">
+          <i data-lucide="aperture" class="w-4 h-4"></i>
+        </span>
+        <span class="text-[15px] font-semibold tracking-tight text-white">Aura</span>
+      </button>
+
+      <!-- Minimal Arama Hapı (⌘K Kısayollu) -->
+      <div class="flex-1 max-w-xs hidden sm:block">
+        <div class="relative group">
+          <i data-lucide="search" class="w-3.5 h-3.5 text-white/45 group-focus-within:text-white/80 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none transition-colors"></i>
+          <input id="searchInput" type="search" placeholder="Koleksiyonda ara..."
+            class="w-full h-9 pl-9 pr-12 rounded-full bg-white/[0.06] hover:bg-white/[0.09] focus:bg-white/[0.12] border border-white/[0.06] focus:border-white/25 text-[13px] text-white placeholder-white/40 focus:outline-none focus:ring-2 focus:ring-white/10 transition" />
+          <kbd id="searchKbd" class="hidden md:inline-flex items-center px-1.5 py-0.5 rounded-md bg-white/[0.07] border border-white/[0.1] text-[10px] font-medium text-white/45 absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none">⌘K</kbd>
+          <button id="clearSearchBtn" type="button" aria-label="Aramayı temizle"
+            class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-white/15 hover:bg-white/25 text-white/80 items-center justify-center transition">
+            <i data-lucide="x" class="w-3 h-3"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Sağ Menü Kontrolleri -->
+      <div class="flex items-center gap-1.5 shrink-0">
+        <!-- Görünüm / Filtre / Sıralama Popover -->
+        <div class="relative">
+          <button id="filterMenuBtn" type="button" aria-label="Filtrele ve sırala"
+            class="tap-btn h-9 px-3 rounded-full hover:bg-white/[0.09] text-white/80 hover:text-white inline-flex items-center gap-1.5 text-[13px] font-medium border border-transparent hover:border-white/[0.08]">
+            <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i>
+            <span id="filterMenuLabel" class="hidden md:inline">Tümü</span>
+            <span id="filterActiveDot" class="hidden w-1.5 h-1.5 rounded-full bg-sky-400"></span>
+          </button>
+          <div id="filterPopover" class="apple-menu absolute right-0 top-12 w-56 p-1.5 rounded-2xl glass-sheet z-40">
+            <div class="px-2.5 pt-1.5 pb-1 text-[10.5px] font-semibold text-white/40 uppercase tracking-wider">Çözünürlük</div>
+            <button type="button" data-res="all" class="res-opt w-full px-2.5 py-2 rounded-xl text-left text-[13px] flex items-center justify-between text-white hover:bg-white/10 transition">
+              <span>Tümü</span>
+              <i data-lucide="check" class="w-3.5 h-3.5 text-white check-icon"></i>
+            </button>
+            <button type="button" data-res="4K" class="res-opt w-full px-2.5 py-2 rounded-xl text-left text-[13px] flex items-center justify-between text-white/80 hover:bg-white/10 transition">
+              <span>4K Ultra HD</span>
+              <i data-lucide="check" class="w-3.5 h-3.5 text-white check-icon opacity-0"></i>
+            </button>
+            <button type="button" data-res="2K" class="res-opt w-full px-2.5 py-2 rounded-xl text-left text-[13px] flex items-center justify-between text-white/80 hover:bg-white/10 transition">
+              <span>2K QHD</span>
+              <i data-lucide="check" class="w-3.5 h-3.5 text-white check-icon opacity-0"></i>
+            </button>
+            <button type="button" data-res="1080p" class="res-opt w-full px-2.5 py-2 rounded-xl text-left text-[13px] flex items-center justify-between text-white/80 hover:bg-white/10 transition">
+              <span>1080p Full HD</span>
+              <i data-lucide="check" class="w-3.5 h-3.5 text-white check-icon opacity-0"></i>
+            </button>
+            <button type="button" data-res="Ultrawide" class="res-opt w-full px-2.5 py-2 rounded-xl text-left text-[13px] flex items-center justify-between text-white/80 hover:bg-white/10 transition">
+              <span>Ultrawide</span>
+              <i data-lucide="check" class="w-3.5 h-3.5 text-white check-icon opacity-0"></i>
+            </button>
+            <div class="my-1.5 border-t border-white/[0.08]"></div>
+            <div class="px-2.5 pt-0.5 pb-1 text-[10.5px] font-semibold text-white/40 uppercase tracking-wider">Sıralama</div>
+            <button type="button" data-sort="newest" class="sort-opt w-full px-2.5 py-2 rounded-xl text-left text-[13px] flex items-center justify-between text-white hover:bg-white/10 transition">
+              <span>En Yeni</span>
+              <i data-lucide="check" class="w-3.5 h-3.5 text-white sort-check"></i>
+            </button>
+            <button type="button" data-sort="title" class="sort-opt w-full px-2.5 py-2 rounded-xl text-left text-[13px] flex items-center justify-between text-white/80 hover:bg-white/10 transition">
+              <span>İsme Göre (A-Z)</span>
+              <i data-lucide="check" class="w-3.5 h-3.5 text-white sort-check opacity-0"></i>
+            </button>
+            <div class="my-1.5 border-t border-white/[0.08]"></div>
+            <div class="px-2.5 pt-0.5 pb-1.5 text-[10.5px] font-semibold text-white/40 uppercase tracking-wider">Izgara Düzeni</div>
+            <div class="grid grid-cols-3 gap-1 px-1 pb-1">
+              <button type="button" data-density="cinema" class="density-opt tap-btn h-8 rounded-lg text-[11.5px] font-medium text-white/65 hover:text-white hover:bg-white/10">Geniş</button>
+              <button type="button" data-density="balanced" class="density-opt tap-btn h-8 rounded-lg text-[11.5px] font-medium bg-white/15 text-white">Dengeli</button>
+              <button type="button" data-density="compact" class="density-opt tap-btn h-8 rounded-lg text-[11.5px] font-medium text-white/65 hover:text-white hover:bg-white/10">Kompakt</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sahip Erişimi (Minimal Kilit İkonu) -->
+        <button id="openAdminBtn" type="button" aria-label="Özel Yönetim" title="Özel Yönetim"
+          class="tap-btn relative w-9 h-9 rounded-full bg-white/[0.08] hover:bg-white/[0.16] border border-white/[0.09] flex items-center justify-center text-white/85 hover:text-white">
+          <i data-lucide="lock" class="w-3.5 h-3.5"></i>
+          <span id="connectedDot" class="hidden emerald-pulse absolute top-1.5 right-1.5 w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobil Arama -->
+    <div class="sm:hidden max-w-5xl mx-auto mt-2.5 pointer-events-auto">
+      <div class="relative">
+        <i data-lucide="search" class="w-3.5 h-3.5 text-white/45 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+        <input id="searchInputMobile" type="search" placeholder="Duvar kağıdı ara..."
+          class="w-full h-9 pl-9 pr-4 rounded-full glass-pill text-[13px] text-white placeholder-white/40 focus:outline-none focus:border-white/25 transition" />
+      </div>
+    </div>
+  </header>
+
+  <!-- Ana İçerik -->
+  <main class="relative z-10 flex-1 max-w-7xl w-full mx-auto px-4 sm:px-8 pt-10 sm:pt-16 pb-24">
+    <!-- Hero Başlık Bölümü -->
+    <section class="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
+      <div class="hero-anim inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full glass-pill text-[11.5px] sm:text-[12px] text-white/75 font-normal tracking-tight mb-5 max-w-full">
+        <span class="pulse-dot w-1.5 h-1.5 rounded-full bg-white/85 shrink-0"></span>
+        <span>Tüm görseller bu siteye özel olarak tek tek hazırlanır; başka yerde görürseniz buradan alınmıştır.</span>
+      </div>
+      <h1 class="hero-anim hero-delay-1 text-4xl sm:text-[54px] font-semibold tracking-tight leading-[1.06] bg-gradient-to-b from-white via-white to-white/60 bg-clip-text text-transparent">
+        Masaüstü için seçilmiş sahneler.
+      </h1>
+      <p class="hero-anim hero-delay-2 mt-4 text-[15px] sm:text-[17px] text-white/55 font-normal leading-relaxed max-w-xl mx-auto">
+        Sade, keskin ve yüksek çözünürlüklü duvar kağıdı koleksiyonu.
+      </p>
+
+      <!-- Canlı Koleksiyon İstatistikleri -->
+      <div class="hero-anim hero-delay-3 mt-6 inline-flex flex-wrap items-center justify-center gap-2">
+        <span class="stat-pill inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/[0.045] border border-white/[0.08] text-[12px] text-white/65">
+          <i data-lucide="layers" class="w-3.5 h-3.5 text-sky-300/80"></i>
+          <strong id="statTotal" class="text-white font-semibold tabular-nums">0</strong>
+          <span>görsel</span>
+        </span>
+        <span class="stat-pill inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/[0.045] border border-white/[0.08] text-[12px] text-white/65">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5 text-violet-300/80"></i>
+          <strong id="stat4k" class="text-white font-semibold tabular-nums">0</strong>
+          <span>4K</span>
+        </span>
+        <span class="stat-pill inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/[0.045] border border-white/[0.08] text-[12px] text-white/65">
+          <i data-lucide="heart" class="w-3.5 h-3.5 text-rose-300/80"></i>
+          <strong id="statFavs" class="text-white font-semibold tabular-nums">0</strong>
+          <span>favori</span>
+        </span>
+      </div>
+    </section>
+
+    <!-- Apple Segmented Kategori Kontrolü -->
+    <section class="hero-anim hero-delay-4 flex flex-col items-center gap-3 mb-9 sm:mb-12">
+      <div class="max-w-full overflow-x-auto no-scrollbar px-1 py-1">
+        <div id="categoryTrack" class="seg-track">
+          <div id="categoryIndicator" class="seg-indicator"></div>
+        </div>
+      </div>
+      <!-- Aktif Filtre Çipleri -->
+      <div id="activeFiltersRow" class="hidden flex-wrap items-center justify-center gap-2 text-[12px]"></div>
+    </section>
+
+    <!-- Galeri Grid -->
+    <section id="galleryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-8 transition-all duration-300"></section>
+
+    <!-- Boş Durum -->
+    <section id="emptyState" class="hidden py-24 text-center">
+      <div class="empty-float w-16 h-16 mx-auto rounded-3xl glass-pill flex items-center justify-center mb-5 shadow-2xl">
+        <i data-lucide="image" class="w-6 h-6 text-white/50"></i>
+      </div>
+      <p id="emptyTitle" class="text-[16px] font-semibold text-white/90 tracking-tight">Henüz duvar kağıdı yok</p>
+      <p id="emptyDesc" class="text-[13.5px] text-white/45 mt-1.5 max-w-sm mx-auto leading-relaxed">
+        Kilit ikonundan GitHub'a bağlanarak veya depodaki images/ klasörüne görsel ekleyerek yayınlayabilirsin.
+      </p>
+      <button id="resetFiltersBtn" type="button"
+        class="hidden tap-btn mt-6 h-9 px-5 rounded-full bg-white text-black text-[13px] font-semibold shadow-lg">
+        Filtreleri Temizle
+      </button>
+    </section>
+  </main>
+
+  <!-- Minimal Alt Bilgi -->
+  <footer class="relative z-10 py-10 text-center">
+    <div class="inline-flex items-center gap-2 text-[12px] text-white/30 tracking-wide">
+      <span class="w-1 h-1 rounded-full bg-white/25"></span>
+      <span>Aura</span>
+      <span class="w-1 h-1 rounded-full bg-white/25"></span>
+    </div>
+  </footer>
+
+  <!-- Yukarı Çık Butonu -->
+  <button id="scrollTopBtn" type="button" aria-label="Yukarı çık"
+    class="tap-btn fixed bottom-6 right-6 z-30 w-10 h-10 rounded-full glass-bar flex items-center justify-center text-white/80 hover:text-white">
+    <i data-lucide="arrow-up" class="w-4 h-4"></i>
+  </button>
+
+  <!-- Tam Ekran Quick Look Önizleme (Studio Mode) -->
+  <div id="previewModal" class="modal-backdrop fixed inset-0 z-50 bg-black/88 backdrop-blur-2xl flex items-center justify-center p-3 sm:p-8 overflow-hidden">
+    <!-- Ambient Renk Halesi (Görselin kendi rengi) -->
+    <img id="previewAmbientImg" src="" alt="" aria-hidden="true"
+      class="pointer-events-none select-none absolute inset-0 w-full h-full object-cover blur-[90px] scale-125 opacity-25 saturate-150" />
+    <div class="pointer-events-none absolute inset-0 bg-black/45"></div>
+
+    <div class="modal-surface relative z-10 w-full max-w-5xl flex flex-col items-center gap-4">
+      <!-- Görsel & Cihaz Çerçevesi Alanı -->
+      <div id="previewFrameWrap" class="relative w-full rounded-[24px] overflow-hidden bg-black/60 shadow-2xl ring-1 ring-white/15">
+        <img id="previewImg" src="" alt=""
+          class="w-full max-h-[70vh] object-contain mx-auto block cursor-zoom-in transition-transform duration-500 ease-out" />
+
+        <!-- Telefon Kilit Ekranı Önizleme Katmanı -->
+        <div id="phoneMockOverlay" class="hidden pointer-events-none absolute inset-0 flex flex-col items-center justify-between py-10 px-6 bg-gradient-to-b from-black/25 via-transparent to-black/35">
+          <div class="text-center drop-shadow-lg">
+            <div class="text-[11px] font-medium tracking-wider text-white/85 uppercase" id="mockDateLabel">Salı, 29 Aralık</div>
+            <div class="text-[54px] font-semibold leading-none tracking-tight text-white mt-1" id="mockTimeLabel">19:45</div>
+          </div>
+          <div class="w-28 h-1 rounded-full bg-white/75"></div>
+        </div>
+
+        <!-- Masaüstü Önizleme Katmanı -->
+        <div id="desktopMockOverlay" class="hidden pointer-events-none absolute inset-0 flex flex-col justify-between">
+          <div class="h-7 px-3.5 bg-black/35 backdrop-blur-md flex items-center justify-between text-[11px] font-medium text-white/90">
+            <div class="flex items-center gap-3">
+              <span class="font-semibold">Aura</span>
+              <span class="text-white/70">Dosya</span>
+              <span class="text-white/70">Görünüm</span>
+            </div>
+            <span id="mockDesktopTime">19:45</span>
+          </div>
+          <div class="pb-3 flex justify-center">
+            <div class="px-3.5 py-2 rounded-2xl bg-white/15 backdrop-blur-xl border border-white/20 flex items-center gap-2.5 shadow-2xl">
+              <span class="w-7 h-7 rounded-lg bg-gradient-to-br from-sky-400 to-blue-600"></span>
+              <span class="w-7 h-7 rounded-lg bg-gradient-to-br from-violet-400 to-purple-600"></span>
+              <span class="w-7 h-7 rounded-lg bg-gradient-to-br from-emerald-400 to-teal-600"></span>
+              <span class="w-7 h-7 rounded-lg bg-gradient-to-br from-amber-300 to-orange-500"></span>
+              <span class="w-7 h-7 rounded-lg bg-white/85"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kontroller -->
+        <button id="closePreviewBtn" type="button" aria-label="Kapat"
+          class="tap-btn absolute top-3.5 right-3.5 w-9 h-9 rounded-full bg-black/55 hover:bg-black/80 backdrop-blur-md border border-white/15 flex items-center justify-center text-white z-10">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+        <button id="prevWallBtn" type="button" aria-label="Önceki"
+          class="tap-btn absolute left-3.5 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/45 hover:bg-black/75 backdrop-blur-md border border-white/15 flex items-center justify-center text-white z-10">
+          <i data-lucide="chevron-left" class="w-5 h-5"></i>
+        </button>
+        <button id="nextWallBtn" type="button" aria-label="Sonraki"
+          class="tap-btn absolute right-3.5 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/45 hover:bg-black/75 backdrop-blur-md border border-white/15 flex items-center justify-center text-white z-10">
+          <i data-lucide="chevron-right" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Yüzen Alt Stüdyo Kontrol Hapı -->
+      <div class="w-full max-w-3xl px-4 py-2.5 rounded-3xl sm:rounded-full glass-bar flex flex-wrap items-center justify-between gap-3">
+        <div class="min-w-0 pl-1 flex-1">
+          <div class="flex items-center gap-2 min-w-0">
+            <h3 id="previewTitle" class="text-[14px] font-semibold text-white truncate"></h3>
+            <span id="previewCounter" class="text-[11px] font-medium text-white/40 tabular-nums shrink-0"></span>
+          </div>
+          <p id="previewMeta" class="text-[12px] text-white/50 truncate mt-0.5"></p>
+        </div>
+
+        <div class="flex items-center gap-1.5 shrink-0 flex-wrap">
+          <!-- Önizleme Modları -->
+          <div class="inline-flex items-center p-0.5 rounded-full bg-white/[0.06] border border-white/[0.08]">
+            <button type="button" data-mock="none" title="Normal görünüm"
+              class="mock-btn tap-btn w-8 h-8 rounded-full bg-white text-black flex items-center justify-center">
+              <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
+            </button>
+            <button type="button" data-mock="desktop" title="Masaüstü önizleme"
+              class="mock-btn tap-btn w-8 h-8 rounded-full text-white/65 hover:text-white flex items-center justify-center">
+              <i data-lucide="monitor" class="w-3.5 h-3.5"></i>
+            </button>
+            <button type="button" data-mock="phone" title="Telefon kilit ekranı önizleme"
+              class="mock-btn tap-btn w-8 h-8 rounded-full text-white/65 hover:text-white flex items-center justify-center">
+              <i data-lucide="smartphone" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+
+          <button id="previewFavBtn" type="button" aria-label="Favori"
+            class="tap-btn relative w-9 h-9 rounded-full bg-white/[0.08] hover:bg-white/[0.16] flex items-center justify-center text-white/85">
+            <i data-lucide="heart" class="w-4 h-4"></i>
+          </button>
+          <button id="copyLinkBtn" type="button" aria-label="Bilgi Kopyala"
+            class="tap-btn w-9 h-9 rounded-full bg-white/[0.08] hover:bg-white/[0.16] flex items-center justify-center text-white/85">
+            <i data-lucide="copy" class="w-4 h-4"></i>
+          </button>
+          <a id="downloadBtn" href="#" download="aura-wallpaper.jpg"
+            class="tap-btn inline-flex items-center gap-1.5 h-9 px-4 rounded-full bg-white text-black hover:bg-white/90 text-[13px] font-semibold shadow-lg">
+            <i data-lucide="download" class="w-3.5 h-3.5"></i>
+            <span id="downloadBtnLabel">İndir</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Etiketler -->
+      <div id="previewTagsRow" class="hidden flex-wrap items-center justify-center gap-1.5"></div>
+    </div>
+  </div>
+
+  <!-- Özel Yönetim Sheet -->
+  <div id="adminModal" class="modal-backdrop fixed inset-0 z-50 bg-black/72 backdrop-blur-xl flex items-center justify-center p-3 sm:p-6">
+    <div class="modal-surface w-full max-w-xl glass-sheet rounded-[30px] overflow-hidden flex flex-col max-h-[88vh]">
+      <!-- Başlık -->
+      <div class="px-6 pt-5 pb-4 flex items-center justify-between border-b border-white/[0.07]">
+        <div>
+          <h2 class="text-[17px] font-semibold text-white tracking-tight">Kütüphane Yönetimi</h2>
+          <p id="adminStatusSubtitle" class="text-[12px] text-white/45 mt-0.5">Yalnızca yetkili erişim</p>
+        </div>
+        <button id="closeAdminBtn" type="button" aria-label="Kapat"
+          class="tap-btn w-8 h-8 rounded-full bg-white/[0.08] hover:bg-white/[0.16] flex items-center justify-center text-white/80">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <!-- Segmented Sekmeler -->
+      <div class="px-6 pt-4">
+        <div class="seg-track w-full grid grid-cols-3 text-center">
+          <div id="adminTabIndicator" class="seg-indicator"></div>
+          <button data-admin-tab="upload" type="button" class="admin-tab seg-btn h-8 text-[13px] font-medium text-black">Ekle</button>
+          <button data-admin-tab="manage" type="button" class="admin-tab seg-btn h-8 text-[13px] font-medium text-white/65">Yönet (<span id="manageCount">0</span>)</button>
+          <button data-admin-tab="auth" type="button" class="admin-tab seg-btn h-8 text-[13px] font-medium text-white/65">Erişim</button>
+        </div>
+      </div>
+
+      <div class="p-6 overflow-y-auto flex-1 space-y-4">
+        <!-- Sekme: Ekle -->
+        <div id="tab-upload" class="tab-panel space-y-4">
+          <form id="uploadForm" class="space-y-4">
+            <label for="fileInput" id="dropZone"
+              class="cursor-pointer rounded-2xl border border-dashed border-white/18 hover:border-white/40 bg-white/[0.03] hover:bg-white/[0.06] p-7 text-center transition-all duration-300 flex flex-col items-center justify-center gap-2.5 group">
+              <div class="w-11 h-11 rounded-2xl bg-white/[0.08] group-hover:bg-white/[0.14] flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
+                <i data-lucide="upload-cloud" class="w-5 h-5 text-white/85"></i>
+              </div>
+              <div class="text-[14px] font-medium text-white/92">Görsel seç veya sürükleyip bırak</div>
+              <div class="text-[12px] text-white/42">Tek veya çoklu PNG, JPG, WEBP, GIF — dosya adı otomatik başlık olur</div>
+              <input id="fileInput" type="file" accept="image/png,image/jpeg,image/webp,image/gif" multiple class="hidden" />
+            </label>
+
+            <!-- Yükleme İlerleme Çubuğu -->
+            <div id="uploadProgressWrap" class="hidden rounded-2xl bg-white/[0.04] border border-white/[0.08] p-3.5 space-y-2">
+              <div class="flex items-center justify-between text-[12px]">
+                <span id="uploadProgressText" class="text-white/85 font-medium">Yükleniyor...</span>
+                <span id="uploadProgressPct" class="text-white/50 tabular-nums">0%</span>
+              </div>
+              <div class="h-1.5 w-full rounded-full bg-white/[0.08] overflow-hidden">
+                <div id="uploadProgressFill" class="progress-bar-fill h-full rounded-full" style="width: 0%"></div>
+              </div>
+            </div>
+
+            <div id="uploadPreviewWrap" class="hidden relative rounded-2xl overflow-hidden border border-white/10 bg-black/50">
+              <img id="uploadPreviewImg" src="" alt="Önizleme" class="w-full max-h-48 object-cover" />
+              <div id="detectedDims" class="absolute bottom-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-black/65 backdrop-blur text-[11px] font-medium text-white/90"></div>
+              <button id="clearUploadFileBtn" type="button"
+                class="tap-btn absolute top-2.5 right-2.5 w-7 h-7 rounded-full bg-black/65 hover:bg-rose-500 text-white flex items-center justify-center">
+                <i data-lucide="x" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+
+            <input id="imageUrlInput" type="url" placeholder="Veya doğrudan görsel bağlantısı (opsiyonel)"
+              class="w-full h-10 px-4 rounded-xl bg-white/[0.055] border border-white/[0.085] focus:border-white/25 text-[13px] text-white placeholder-white/35 focus:outline-none focus:ring-2 focus:ring-white/10 transition" />
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <input id="titleInput" type="text" required placeholder="Başlık"
+                class="w-full h-10 px-4 rounded-xl bg-white/[0.055] border border-white/[0.085] focus:border-white/25 text-[13px] text-white placeholder-white/35 focus:outline-none focus:ring-2 focus:ring-white/10 transition" />
+              <select id="categoryInput"
+                class="w-full h-10 px-3.5 rounded-xl bg-[#191922] border border-white/[0.085] focus:border-white/25 text-[13px] text-white focus:outline-none transition">
+                <option value="Siberpunk">Siberpunk</option>
+                <option value="Minimal">Minimal</option>
+                <option value="Uzay">Uzay</option>
+                <option value="Soyut">Soyut</option>
+                <option value="Doğa">Doğa</option>
+                <option value="Oyun">Oyun</option>
+              </select>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <select id="resLabelInput"
+                class="w-full h-10 px-3.5 rounded-xl bg-[#191922] border border-white/[0.085] focus:border-white/25 text-[13px] text-white focus:outline-none transition">
+                <option value="4K">4K Ultra HD</option>
+                <option value="2K">2K QHD</option>
+                <option value="1080p">1080p Full HD</option>
+                <option value="Ultrawide">Ultrawide</option>
+              </select>
+              <input id="tagsInput" type="text" placeholder="Etiketler (virgülle)"
+                class="w-full h-10 px-4 rounded-xl bg-white/[0.055] border border-white/[0.085] focus:border-white/25 text-[13px] text-white placeholder-white/35 focus:outline-none focus:ring-2 focus:ring-white/10 transition" />
+            </div>
+
+            <div class="flex items-center justify-between gap-2 pt-2">
+              <button id="exportJsonBtn" type="button"
+                class="tap-btn h-10 px-4 rounded-full bg-white/[0.08] hover:bg-white/[0.15] text-[13px] font-medium text-white/85 inline-flex items-center gap-1.5">
+                <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                <span>JSON Dışa Aktar</span>
+              </button>
+              <button id="submitUploadBtn" type="submit"
+                class="tap-btn h-10 px-6 rounded-full bg-white hover:bg-white/90 text-[13px] font-semibold text-black shadow-lg disabled:opacity-45">
+                <span id="submitUploadLabel">Yayınla</span>
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Sekme: Yönet -->
+        <div id="tab-manage" class="tab-panel hidden space-y-3">
+          <div class="relative">
+            <i data-lucide="search" class="w-3.5 h-3.5 text-white/40 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <input id="manageSearchInput" type="search" placeholder="Yönetim listesinde filtrele..."
+              class="w-full h-9 pl-9 pr-3.5 rounded-xl bg-white/[0.05] border border-white/[0.08] focus:border-white/20 text-[12.5px] text-white placeholder-white/35 focus:outline-none transition" />
+          </div>
+          <div id="manageList" class="space-y-2"></div>
+        </div>
+
+        <!-- Sekme: Erişim -->
+        <div id="tab-auth" class="tab-panel hidden space-y-4">
+          <div class="rounded-2xl bg-white/[0.035] border border-white/[0.08] p-3.5 flex items-start gap-3">
+            <div class="w-8 h-8 rounded-xl bg-emerald-500/15 text-emerald-300 flex items-center justify-center shrink-0 mt-0.5">
+              <i data-lucide="shield-check" class="w-4 h-4"></i>
+            </div>
+            <p class="text-[12.5px] text-white/60 leading-relaxed">
+              Canlı kütüphaneye yalnızca <strong class="text-white/90">Contents: Read and write</strong> izinli GitHub token'ı ile ekleme ve silme yapılabilir. Bilgiler yalnızca bu tarayıcıda tutulur.
+            </p>
+          </div>
+          <form id="authForm" class="space-y-3">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <input id="ghOwner" type="text" placeholder="Kullanıcı adı"
+                class="w-full h-10 px-4 rounded-xl bg-white/[0.055] border border-white/[0.085] focus:border-white/25 text-[13px] text-white placeholder-white/35 focus:outline-none transition" />
+              <input id="ghRepo" type="text" placeholder="Depo adı"
+                class="w-full h-10 px-4 rounded-xl bg-white/[0.055] border border-white/[0.085] focus:border-white/25 text-[13px] text-white placeholder-white/35 focus:outline-none transition" />
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <input id="ghBranch" type="text" value="main" placeholder="Dal"
+                class="w-full h-10 px-4 rounded-xl bg-white/[0.055] border border-white/[0.085] focus:border-white/25 text-[13px] text-white placeholder-white/35 focus:outline-none transition" />
+              <input id="ghToken" type="password" placeholder="Erişim anahtarı (Token)"
+                class="sm:col-span-2 w-full h-10 px-4 rounded-xl bg-white/[0.055] border border-white/[0.085] focus:border-white/25 text-[13px] text-white placeholder-white/35 focus:outline-none transition" />
+            </div>
+            <label class="inline-flex items-center gap-2 text-[12px] text-white/65 cursor-pointer pt-1">
+              <input id="ghRemember" type="checkbox" checked class="rounded bg-white/10 border-white/20 text-white" />
+              <span>Bu cihazda hatırla</span>
+            </label>
+            <div id="ghConnectMsg" class="hidden text-[12px] px-3.5 py-2.5 rounded-xl"></div>
+            <div class="flex items-center justify-between pt-1">
+              <button id="ghDisconnectBtn" type="button"
+                class="hidden tap-btn h-10 px-4 rounded-full bg-rose-500/15 hover:bg-rose-500/25 text-[13px] font-medium text-rose-300">
+                Bağlantıyı Kes
+              </button>
+              <button id="ghConnectBtn" type="submit"
+                class="tap-btn h-10 px-6 rounded-full bg-white hover:bg-white/90 text-[13px] font-semibold text-black ml-auto shadow-lg">
+                Doğrula
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Minimal Toast Bildirim -->
+  <div id="toastWrap" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] flex flex-col items-center gap-2 pointer-events-none"></div>
+
+  <script>
+    const STORAGE_KEYS = {
+      favs: 'aura_favorites_v1',
+      localWalls: 'aura_local_wallpapers_v1',
+      ghConfig: 'aura_auth_config_v1',
+      density: 'aura_density_v1'
+    };
+
+    const CATEGORIES = ['Tümü', 'Favoriler', 'Siberpunk', 'Minimal', 'Uzay', 'Soyut', 'Doğa', 'Oyun'];
+    const DEFAULT_WALLPAPERS = [];
+    const IMAGE_EXT_RE = /\.(jpe?g|png|webp|gif)$/i;
+    const REDUCED_MOTION = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const DENSITY_CLASSES = {
+      cinema: 'grid grid-cols-1 md:grid-cols-2 gap-x-7 gap-y-10 transition-all duration-300',
+      balanced: 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-8 transition-all duration-300',
+      compact: 'grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-x-4 gap-y-6 transition-all duration-300'
+    };
+
+    const state = {
+      wallpapers: [],
+      favorites: new Set(),
+      category: 'Tümü',
+      search: '',
+      manageSearch: '',
+      resFilter: 'all',
+      sort: 'newest',
+      density: 'balanced',
+      mockMode: 'none',
+      previewIndex: -1,
+      filteredIds: [],
+      gh: { owner: '', repo: '', branch: 'main', token: '', connected: false },
+      uploadFile: null,
+      uploadDataUrl: '',
+      uploadDims: '',
+      pendingDeleteId: null,
+      isUploading: false
+    };
+
+    function safeGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+    function safeSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+    function safeDel(k) { try { localStorage.removeItem(k); } catch (e) {} }
+
+    function showToast(msg, type = 'info') {
+      const wrap = document.getElementById('toastWrap');
+      const el = document.createElement('div');
+      const dot = type === 'success' ? 'bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.8)]'
+        : type === 'error' ? 'bg-rose-400 shadow-[0_0_8px_rgba(251,113,133,0.8)]'
+        : 'bg-white/70';
+      el.className = 'toast-item pointer-events-auto glass-bar px-4 py-2.5 rounded-full text-[13px] font-medium text-white flex items-center gap-2.5 whitespace-nowrap';
+      el.innerHTML = `<span class="w-1.5 h-1.5 rounded-full ${dot}"></span><span>${escapeHtml(msg)}</span>`;
+      wrap.appendChild(el);
+      setTimeout(() => {
+        el.style.transition = 'opacity 240ms ease, transform 240ms ease';
+        el.style.opacity = '0';
+        el.style.transform = 'translate3d(0, 10px, 0) scale(0.95)';
+        setTimeout(() => el.remove(), 260);
+      }, 2800);
+    }
+
+    function detectGithubRepoFromLocation() {
+      const host = window.location.hostname || '';
+      const pathParts = (window.location.pathname || '').split('/').filter(Boolean);
+      if (host.endsWith('.github.io')) {
+        const owner = host.replace('.github.io', '');
+        const repo = pathParts[0] || `${owner}.github.io`;
+        return { owner, repo };
+      }
+      if (state.gh.owner && state.gh.repo) {
+        return { owner: state.gh.owner, repo: state.gh.repo };
+      }
+      return null;
+    }
+
+    function encodeRepoPath(p) {
+      return String(p || '').split('/').map(seg => encodeURIComponent(seg)).join('/');
+    }
+
+    function encodeImageUrl(url) {
+      const s = String(url || '');
+      if (!s || s.startsWith('data:') || s.startsWith('blob:') || /^https?:\/\//i.test(s)) return s;
+      return encodeRepoPath(s);
+    }
+
+    function getFileExt(url, fallback = 'jpg') {
+      const s = String(url || '').split('?')[0].split('#')[0];
+      if (s.startsWith('data:image/')) {
+        const mime = s.slice(11).split(';')[0].toLowerCase();
+        if (mime === 'jpeg') return 'jpg';
+        if (['png', 'webp', 'gif'].includes(mime)) return mime;
+        return fallback;
+      }
+      const m = s.match(/\.([a-z0-9]{2,5})$/i);
+      if (!m) return fallback;
+      const ext = m[1].toLowerCase();
+      return ext === 'jpeg' ? 'jpg' : ext;
+    }
+
+    function getDownloadFilename(w) {
+      return `${slugify(w.title)}.${getFileExt(w.url)}`;
+    }
+
+    function toBase64Utf8(str) {
+      const bytes = new TextEncoder().encode(str);
+      let bin = '';
+      for (let i = 0; i < bytes.length; i += 0x8000) {
+        bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+      }
+      return btoa(bin);
+    }
+
+    async function downloadWallpaper(url, filename, btnEl = null) {
+      const safeUrl = encodeImageUrl(url);
+      if (!safeUrl) return;
+      const prevHtml = btnEl ? btnEl.innerHTML : null;
+      if (btnEl) {
+        btnEl.style.pointerEvents = 'none';
+        btnEl.innerHTML = `<i data-lucide="loader-2" class="w-3.5 h-3.5 spin-slow"></i><span>İndiriliyor...</span>`;
+        if (window.lucide) lucide.createIcons();
+      }
+      try {
+        if (safeUrl.startsWith('data:') || safeUrl.startsWith('blob:')) {
+          const a = document.createElement('a');
+          a.href = safeUrl; a.download = filename;
+          document.body.appendChild(a); a.click(); a.remove();
+          showToast('İndirme başladı', 'success');
+          return;
+        }
+        const res = await fetch(safeUrl, { cache: 'no-cache' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const blob = await res.blob();
+        const blobUrl = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = blobUrl; a.download = filename;
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(blobUrl), 2500);
+        showToast('İndirildi', 'success');
+      } catch (e) {
+        const a = document.createElement('a');
+        a.href = safeUrl; a.download = filename; a.target = '_blank'; a.rel = 'noopener';
+        document.body.appendChild(a); a.click(); a.remove();
+      } finally {
+        if (btnEl && prevHtml !== null) {
+          setTimeout(() => {
+            btnEl.innerHTML = prevHtml;
+            btnEl.style.pointerEvents = '';
+            if (window.lucide) lucide.createIcons();
+          }, 320);
+        }
+      }
+    }
+
+    function isLocalOnlyItem(w) {
+      return !!(w && (w.isLocal || (typeof w.url === 'string' && w.url.startsWith('data:') && !w.githubPath)));
+    }
+
+    function isRepoImagePath(p) {
+      return typeof p === 'string' && p.startsWith('images/') && !p.includes('..');
+    }
+
+    function initState() {
+      const favs = safeGet(STORAGE_KEYS.favs);
+      if (favs) { try { state.favorites = new Set(JSON.parse(favs)); } catch (e) {} }
+      const savedDensity = safeGet(STORAGE_KEYS.density);
+      if (savedDensity && DENSITY_CLASSES[savedDensity]) state.density = savedDensity;
+
+      let locals = [];
+      const savedLocals = safeGet(STORAGE_KEYS.localWalls);
+      if (savedLocals) {
+        try {
+          const p = JSON.parse(savedLocals);
+          if (Array.isArray(p)) locals = p.filter(isLocalOnlyItem);
+        } catch (e) {}
+      }
+      state.wallpapers = [...locals, ...DEFAULT_WALLPAPERS];
+
+      const detected = detectGithubRepoFromLocation();
+      const cfgRaw = safeGet(STORAGE_KEYS.ghConfig);
+      if (cfgRaw) {
+        try {
+          const cfg = JSON.parse(cfgRaw);
+          state.gh.owner = cfg.owner || (detected ? detected.owner : '');
+          state.gh.repo = cfg.repo || (detected ? detected.repo : '');
+          state.gh.branch = cfg.branch || 'main';
+          state.gh.token = cfg.token || '';
+        } catch (e) {}
+      } else if (detected) {
+        state.gh.owner = detected.owner;
+        state.gh.repo = detected.repo;
+      }
+      document.getElementById('ghOwner').value = state.gh.owner;
+      document.getElementById('ghRepo').value = state.gh.repo;
+      document.getElementById('ghBranch').value = state.gh.branch;
+      document.getElementById('ghToken').value = state.gh.token;
+    }
+
+    function saveFavorites() { safeSet(STORAGE_KEYS.favs, JSON.stringify(Array.from(state.favorites))); }
+    function saveLocalWallpapers() {
+      safeSet(STORAGE_KEYS.localWalls, JSON.stringify(state.wallpapers.filter(isLocalOnlyItem)));
+    }
+
+    function updateStats() {
+      const total = state.wallpapers.length;
+      const count4k = state.wallpapers.filter(w => w.resolution === '4K').length;
+      const favCount = state.wallpapers.filter(w => state.favorites.has(w.id)).length;
+      document.getElementById('statTotal').textContent = total;
+      document.getElementById('stat4k').textContent = count4k;
+      document.getElementById('statFavs').textContent = favCount;
+    }
+
+    function updateActiveFiltersRow() {
+      const row = document.getElementById('activeFiltersRow');
+      const chips = [];
+      if (state.resFilter !== 'all') {
+        chips.push(`<button type="button" data-clear-res="1" class="tap-btn inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-500/15 border border-sky-400/25 text-sky-200 hover:bg-sky-500/25"><span>Çözünürlük: ${escapeHtml(state.resFilter)}</span><i data-lucide="x" class="w-3 h-3"></i></button>`);
+      }
+      if (state.search.trim()) {
+        chips.push(`<button type="button" data-clear-search="1" class="tap-btn inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-violet-500/15 border border-violet-400/25 text-violet-200 hover:bg-violet-500/25"><span>Arama: "${escapeHtml(state.search.trim())}"</span><i data-lucide="x" class="w-3 h-3"></i></button>`);
+      }
+      if (!chips.length) {
+        row.classList.add('hidden');
+        row.classList.remove('flex');
+        row.innerHTML = '';
+        return;
+      }
+      row.innerHTML = chips.join('');
+      row.classList.remove('hidden');
+      row.classList.add('flex');
+      row.querySelector('[data-clear-res]')?.addEventListener('click', () => {
+        state.resFilter = 'all';
+        syncPopoverChecks();
+        renderGallery();
+        if (window.lucide) lucide.createIcons();
+      });
+      row.querySelector('[data-clear-search]')?.addEventListener('click', () => {
+        setSearch('');
+      });
+    }
+
+    function getFilteredWallpapers() {
+      const q = state.search.trim().toLowerCase();
+      let list = state.wallpapers.filter(w => {
+        if (state.category === 'Favoriler') {
+          if (!state.favorites.has(w.id)) return false;
+        } else if (state.category !== 'Tümü' && w.category !== state.category) return false;
+        if (state.resFilter !== 'all' && w.resolution !== state.resFilter) return false;
+        if (q) {
+          const hay = `${w.title} ${w.category} ${w.resolution} ${(w.tags || []).join(' ')}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+      if (state.sort === 'newest') list.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+      else if (state.sort === 'title') list.sort((a, b) => (a.title || '').localeCompare(b.title || '', 'tr'));
+      return list;
+    }
+
+    function buildCategoryButtons() {
+      const track = document.getElementById('categoryTrack');
+      track.querySelectorAll('button[data-cat]').forEach(b => b.remove());
+      CATEGORIES.forEach(cat => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.dataset.cat = cat;
+        btn.className = 'seg-btn h-8 px-4 rounded-full text-[13px] font-medium whitespace-nowrap';
+        btn.textContent = cat;
+        btn.addEventListener('click', () => {
+          state.category = cat;
+          updateCategorySelection();
+          renderGallery();
+          if (window.lucide) lucide.createIcons();
+        });
+        track.appendChild(btn);
+      });
+      updateCategorySelection();
+    }
+
+    function updateCategorySelection() {
+      const track = document.getElementById('categoryTrack');
+      const indicator = document.getElementById('categoryIndicator');
+      let activeBtn = null;
+      track.querySelectorAll('button[data-cat]').forEach(btn => {
+        const active = btn.dataset.cat === state.category;
+        btn.classList.toggle('text-black', active);
+        btn.classList.toggle('text-white/65', !active);
+        btn.classList.toggle('hover:text-white', !active);
+        if (active) activeBtn = btn;
+      });
+      if (activeBtn) {
+        indicator.style.width = `${activeBtn.offsetWidth}px`;
+        indicator.style.transform = `translate3d(${activeBtn.offsetLeft}px, 0, 0)`;
+      }
+    }
+
+    function updateAdminTabIndicator(activeName) {
+      const indicator = document.getElementById('adminTabIndicator');
+      let activeBtn = null;
+      document.querySelectorAll('.admin-tab').forEach(btn => {
+        const active = btn.dataset.adminTab === activeName;
+        btn.classList.toggle('text-black', active);
+        btn.classList.toggle('text-white/65', !active);
+        if (active) activeBtn = btn;
+      });
+      if (activeBtn && activeBtn.offsetWidth > 0) {
+        indicator.style.width = `${activeBtn.offsetWidth}px`;
+        indicator.style.transform = `translate3d(${activeBtn.offsetLeft}px, 0, 0)`;
+      }
+    }
+
+    function attachCardTilt(card) {
+      if (REDUCED_MOTION) return;
+      const finePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
+      if (!finePointer) return;
+      card.addEventListener('pointermove', e => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const px = x / rect.width;
+        const py = y / rect.height;
+        const rx = (0.5 - py) * 6;
+        const ry = (px - 0.5) * 6;
+        card.style.setProperty('--mx', `${px * 100}%`);
+        card.style.setProperty('--my', `${py * 100}%`);
+        card.style.setProperty('--rx', `${rx.toFixed(2)}deg`);
+        card.style.setProperty('--ry', `${ry.toFixed(2)}deg`);
+      });
+      card.addEventListener('pointerleave', () => {
+        card.style.setProperty('--rx', '0deg');
+        card.style.setProperty('--ry', '0deg');
+      });
+    }
+
+    function applyDensity() {
+      const grid = document.getElementById('galleryGrid');
+      grid.className = DENSITY_CLASSES[state.density] || DENSITY_CLASSES.balanced;
+      document.querySelectorAll('.density-opt').forEach(btn => {
+        const active = btn.dataset.density === state.density;
+        btn.classList.toggle('bg-white/15', active);
+        btn.classList.toggle('text-white', active);
+        btn.classList.toggle('text-white/65', !active);
+      });
+    }
+
+    function renderGallery() {
+      const grid = document.getElementById('galleryGrid');
+      const empty = document.getElementById('emptyState');
+      const emptyTitle = document.getElementById('emptyTitle');
+      const emptyDesc = document.getElementById('emptyDesc');
+      const resetBtn = document.getElementById('resetFiltersBtn');
+      const list = getFilteredWallpapers();
+      state.filteredIds = list.map(w => w.id);
+      document.getElementById('manageCount').textContent = state.wallpapers.length;
+      updateStats();
+      updateActiveFiltersRow();
+      applyDensity();
+
+      if (!list.length) {
+        grid.innerHTML = '';
+        if (state.wallpapers.length === 0) {
+          emptyTitle.textContent = 'Henüz duvar kağıdı yok';
+          emptyDesc.textContent = "Kilit ikonundan GitHub'a bağlanarak veya depodaki images/ klasörüne görsel ekleyerek yayınlayabilirsin.";
+          resetBtn.classList.add('hidden');
+        } else {
+          emptyTitle.textContent = 'Sonuç bulunamadı';
+          emptyDesc.textContent = 'Farklı bir kategori veya arama kelimesi deneyin.';
+          resetBtn.classList.remove('hidden');
+        }
+        empty.classList.remove('hidden');
+        return;
+      }
+      empty.classList.add('hidden');
+
+      grid.innerHTML = list.map((w, idx) => {
+        const isFav = state.favorites.has(w.id);
+        const delay = Math.min(idx * 45, 400);
+        const safeUrl = encodeImageUrl(w.url);
+        const dlName = getDownloadFilename(w);
+        const dimsText = w.dimensions && w.dimensions !== 'Otomatik' ? escapeHtml(w.dimensions) : '';
+        return `
+          <article class="wp-card group flex flex-col gap-2.5" style="animation-delay:${delay}ms">
+            <div class="wp-tilt">
+              <div class="wp-frame relative aspect-video rounded-[22px] overflow-hidden bg-white/[0.03] cursor-pointer" data-preview="${escapeHtml(w.id)}">
+                <img src="${escapeHtml(safeUrl)}" alt="${escapeHtml(w.title)}" loading="lazy" data-img-id="${escapeHtml(w.id)}" class="wp-img w-full h-full object-cover block" />
+                <div class="wp-glare" aria-hidden="true"></div>
+                <div class="wp-overlay absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-black/25 flex flex-col justify-between p-3.5">
+                  <div class="flex items-center justify-between">
+                    <span class="res-badge px-2.5 py-1 rounded-full bg-black/50 backdrop-blur-md border border-white/15 text-[11px] font-medium text-white/95">${escapeHtml(w.resolution || 'HD')}</span>
+                    <button type="button" data-fav="${escapeHtml(w.id)}" aria-label="Favori"
+                      class="tap-btn relative w-8 h-8 rounded-full bg-black/50 hover:bg-black/75 backdrop-blur-md border border-white/15 flex items-center justify-center ${isFav ? 'text-rose-400' : 'text-white/90'}">
+                      <i data-lucide="heart" class="w-4 h-4 ${isFav ? 'fill-rose-400' : ''}"></i>
+                    </button>
+                  </div>
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="dims-chip text-[11px] font-medium text-white/75 tabular-nums px-2 py-0.5 rounded-full bg-black/40 backdrop-blur ${dimsText ? '' : 'opacity-0'}">${dimsText}</span>
+                    <a href="${escapeHtml(safeUrl)}" download="${escapeHtml(dlName)}" data-dl-id="${escapeHtml(w.id)}"
+                      class="tap-btn inline-flex items-center gap-1.5 h-8 px-3.5 rounded-full bg-white/95 hover:bg-white text-[12px] font-semibold text-black shadow-lg">
+                      <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                      <span>İndir</span>
+                    </a>
+                  </div>
+                </div>
+                ${isFav ? `<div class="group-hover:opacity-0 transition-opacity absolute top-3.5 right-3.5 w-7 h-7 rounded-full bg-black/50 backdrop-blur-md border border-white/10 flex items-center justify-center text-rose-400 pointer-events-none"><i data-lucide="heart" class="w-3.5 h-3.5 fill-rose-400"></i></div>` : ''}
+              </div>
+            </div>
+            <div class="flex items-center justify-between px-1.5 cursor-pointer" data-preview="${escapeHtml(w.id)}">
+              <h3 class="text-[14px] font-medium text-white/92 truncate group-hover:text-white transition-colors">${escapeHtml(w.title)}</h3>
+              <span class="text-[11.5px] text-white/45 shrink-0 ml-3 px-2 py-0.5 rounded-full bg-white/[0.04] border border-white/[0.06]">${escapeHtml(w.category)}</span>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('.wp-card').forEach(attachCardTilt);
+
+      grid.querySelectorAll('[data-preview]').forEach(el => {
+        el.addEventListener('click', () => openPreview(el.dataset.preview));
+      });
+      grid.querySelectorAll('a[data-dl-id]').forEach(a => {
+        a.addEventListener('click', e => {
+          e.preventDefault();
+          e.stopPropagation();
+          const item = state.wallpapers.find(x => x.id === a.dataset.dlId);
+          if (item) downloadWallpaper(item.url, getDownloadFilename(item), a);
+        });
+      });
+      grid.querySelectorAll('img[data-img-id]').forEach(img => {
+        const markLoaded = () => {
+          img.classList.add('is-loaded');
+          const item = state.wallpapers.find(x => x.id === img.dataset.imgId);
+          if (item && img.naturalWidth && (!item.dimensions || item.dimensions === 'Otomatik')) {
+            item.dimensions = `${img.naturalWidth}×${img.naturalHeight}`;
+            item.resolution = detectResLabel(img.naturalWidth, img.naturalHeight);
+            const frame = img.closest('.wp-frame');
+            const badge = frame?.querySelector('.res-badge');
+            const dimsChip = frame?.querySelector('.dims-chip');
+            if (badge) badge.textContent = item.resolution;
+            if (dimsChip) { dimsChip.textContent = item.dimensions; dimsChip.classList.remove('opacity-0'); }
+            updateStats();
+          }
+        };
+        if (img.complete && img.naturalWidth) markLoaded();
+        else img.addEventListener('load', markLoaded, { once: true });
+      });
+      grid.querySelectorAll('button[data-fav]').forEach(btn => {
+        btn.addEventListener('click', e => {
+          e.stopPropagation();
+          btn.classList.remove('heart-pop', 'heart-burst');
+          void btn.offsetWidth;
+          btn.classList.add('heart-pop', 'heart-burst');
+          toggleFavorite(btn.dataset.fav);
+        });
+      });
+    }
+
+    function renderManageList() {
+      const container = document.getElementById('manageList');
+      const mq = state.manageSearch.trim().toLowerCase();
+      const items = state.wallpapers.filter(w => {
+        if (!mq) return true;
+        return `${w.title} ${w.category} ${w.resolution}`.toLowerCase().includes(mq);
+      });
+      if (!items.length) {
+        container.innerHTML = `<div class="text-[13px] text-white/40 text-center py-10">${state.wallpapers.length ? 'Eşleşen görsel yok.' : 'Koleksiyon boş.'}</div>`;
+        return;
+      }
+      container.innerHTML = items.map(w => {
+        const confirming = state.pendingDeleteId === w.id;
+        const localOnly = isLocalOnlyItem(w);
+        const badge = localOnly
+          ? '<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 text-[10px] font-medium"><span class="w-1 h-1 rounded-full bg-amber-300"></span>Sadece bu cihaz</span>'
+          : '<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 text-[10px] font-medium"><span class="w-1 h-1 rounded-full bg-emerald-400"></span>Yayında</span>';
+        return `
+          <div class="flex items-center gap-3 p-2.5 rounded-2xl bg-white/[0.04] hover:bg-white/[0.06] border border-white/[0.07] transition">
+            <img src="${escapeHtml(encodeImageUrl(w.url))}" alt="" class="w-20 h-11 rounded-xl object-cover shrink-0 bg-black/50 ring-1 ring-white/10" />
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-2">
+                <div class="text-[13px] font-medium text-white truncate">${escapeHtml(w.title)}</div>
+                ${badge}
+              </div>
+              <div class="text-[11px] text-white/45 mt-0.5">${escapeHtml(w.category)} · ${escapeHtml(w.resolution || 'HD')}</div>
+            </div>
+            ${confirming ? `
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" data-confirm-del="${escapeHtml(w.id)}" class="tap-btn h-8 px-3 rounded-full bg-rose-500 hover:bg-rose-400 text-[12px] font-semibold text-white">Sil</button>
+                <button type="button" data-cancel-del="1" class="tap-btn h-8 px-3 rounded-full bg-white/[0.1] hover:bg-white/[0.18] text-[12px] text-white/80">İptal</button>
+              </div>
+            ` : `
+              <button type="button" data-del="${escapeHtml(w.id)}" class="tap-btn h-8 px-3.5 rounded-full bg-white/[0.07] hover:bg-rose-500/20 text-[12px] font-medium text-white/75 hover:text-rose-300 shrink-0">
+                Kaldır
+              </button>
+            `}
+          </div>
+        `;
+      }).join('');
+
+      container.querySelectorAll('[data-del]').forEach(b => b.addEventListener('click', () => { state.pendingDeleteId = b.dataset.del; renderManageList(); }));
+      container.querySelectorAll('[data-cancel-del]').forEach(b => b.addEventListener('click', () => { state.pendingDeleteId = null; renderManageList(); }));
+      container.querySelectorAll('[data-confirm-del]').forEach(b => b.addEventListener('click', () => deleteWallpaper(b.dataset.confirmDel)));
+    }
+
+    function updateAuthUI() {
+      const dot = document.getElementById('connectedDot');
+      const sub = document.getElementById('adminStatusSubtitle');
+      const label = document.getElementById('submitUploadLabel');
+      const disc = document.getElementById('ghDisconnectBtn');
+
+      if (state.gh.connected) {
+        dot.classList.remove('hidden');
+        sub.textContent = `Canlı bağlı · ${state.gh.owner}/${state.gh.repo}`;
+        label.textContent = 'Yayınla';
+        disc.classList.remove('hidden');
+      } else {
+        dot.classList.add('hidden');
+        sub.textContent = 'Yerel mod · Herkesin görmesi için Erişim sekmesinden bağlan';
+        label.textContent = 'Yerel Ekle';
+        disc.classList.add('hidden');
+      }
+    }
+
+    function setUploadProgress(show, text = '', pct = 0) {
+      const wrap = document.getElementById('uploadProgressWrap');
+      wrap.classList.toggle('hidden', !show);
+      if (show) {
+        document.getElementById('uploadProgressText').textContent = text;
+        document.getElementById('uploadProgressPct').textContent = `${Math.round(pct)}%`;
+        document.getElementById('uploadProgressFill').style.width = `${Math.max(4, Math.min(100, pct))}%`;
+      }
+    }
+
+    function toggleFavorite(id) {
+      if (state.favorites.has(id)) state.favorites.delete(id);
+      else state.favorites.add(id);
+      saveFavorites();
+      renderGallery();
+      if (window.lucide) lucide.createIcons();
+      if (state.previewIndex >= 0 && state.filteredIds[state.previewIndex] === id) {
+        updatePreviewFavButton(id);
+      }
+    }
+
+    function openModalEl(el) {
+      el.classList.remove('is-closing');
+      requestAnimationFrame(() => el.classList.add('is-open'));
+    }
+    function closeModalEl(el) {
+      el.classList.add('is-closing');
+      el.classList.remove('is-open');
+      setTimeout(() => el.classList.remove('is-closing'), 220);
+    }
+
+    function setMockMode(mode) {
+      state.mockMode = mode;
+      const frame = document.getElementById('previewFrameWrap');
+      const phoneOv = document.getElementById('phoneMockOverlay');
+      const deskOv = document.getElementById('desktopMockOverlay');
+      const img = document.getElementById('previewImg');
+      img.classList.remove('is-zoomed');
+
+      frame.classList.toggle('mode-phone', mode === 'phone');
+      frame.classList.toggle('mode-desktop', mode === 'desktop');
+      phoneOv.classList.toggle('hidden', mode !== 'phone');
+      deskOv.classList.toggle('hidden', mode !== 'desktop');
+
+      const now = new Date();
+      const timeStr = now.toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
+      const dateStr = now.toLocaleDateString('tr-TR', { weekday: 'long', day: 'numeric', month: 'long' });
+      document.getElementById('mockTimeLabel').textContent = timeStr;
+      document.getElementById('mockDesktopTime').textContent = timeStr;
+      document.getElementById('mockDateLabel').textContent = dateStr;
+
+      document.querySelectorAll('.mock-btn').forEach(btn => {
+        const active = btn.dataset.mock === mode;
+        btn.classList.toggle('bg-white', active);
+        btn.classList.toggle('text-black', active);
+        btn.classList.toggle('text-white/65', !active);
+      });
+    }
+
+    function openPreview(id) {
+      const idx = state.filteredIds.indexOf(id);
+      if (idx === -1) return;
+      state.previewIndex = idx;
+      setMockMode('none');
+      populatePreview(id);
+      openModalEl(document.getElementById('previewModal'));
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function populatePreview(id) {
+      const w = state.wallpapers.find(x => x.id === id);
+      if (!w) return;
+      const safeUrl = encodeImageUrl(w.url);
+      document.getElementById('previewTitle').textContent = w.title;
+      document.getElementById('previewCounter').textContent = `${state.previewIndex + 1} / ${state.filteredIds.length}`;
+      const metaParts = [w.category, w.resolution || 'HD'];
+      if (w.dimensions && w.dimensions !== 'Otomatik') metaParts.push(w.dimensions);
+      if (w.date) metaParts.push(w.date);
+      document.getElementById('previewMeta').textContent = metaParts.join(' · ');
+
+      const img = document.getElementById('previewImg');
+      img.classList.remove('is-zoomed');
+      img.src = safeUrl;
+      img.alt = w.title;
+      document.getElementById('previewAmbientImg').src = safeUrl;
+
+      const dlBtn = document.getElementById('downloadBtn');
+      dlBtn.href = safeUrl;
+      dlBtn.download = getDownloadFilename(w);
+
+      const tagsRow = document.getElementById('previewTagsRow');
+      const tags = Array.isArray(w.tags) ? w.tags.filter(Boolean) : [];
+      if (tags.length) {
+        tagsRow.innerHTML = tags.map(t => `<span class="px-2.5 py-0.5 rounded-full bg-white/[0.06] border border-white/[0.08] text-[11px] text-white/60">#${escapeHtml(t)}</span>`).join('');
+        tagsRow.classList.remove('hidden');
+        tagsRow.classList.add('flex');
+      } else {
+        tagsRow.classList.add('hidden');
+        tagsRow.classList.remove('flex');
+      }
+
+      updatePreviewFavButton(w.id);
+    }
+
+    function updatePreviewFavButton(id) {
+      const btn = document.getElementById('previewFavBtn');
+      const isFav = state.favorites.has(id);
+      btn.innerHTML = `<i data-lucide="heart" class="w-4 h-4 ${isFav ? 'fill-rose-400 text-rose-400' : ''}"></i>`;
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function closePreview() {
+      closeModalEl(document.getElementById('previewModal'));
+      state.previewIndex = -1;
+    }
+
+    function navigatePreview(dir) {
+      if (!state.filteredIds.length || state.previewIndex < 0) return;
+      state.previewIndex = (state.previewIndex + dir + state.filteredIds.length) % state.filteredIds.length;
+      const img = document.getElementById('previewImg');
+      img.style.transition = 'opacity 140ms ease, transform 140ms ease';
+      img.style.opacity = '0.2';
+      img.style.transform = `translate3d(${dir > 0 ? -18 : 18}px, 0, 0) scale(0.97)`;
+      setTimeout(() => {
+        populatePreview(state.filteredIds[state.previewIndex]);
+        img.style.transform = `translate3d(${dir > 0 ? 18 : -18}px, 0, 0) scale(0.97)`;
+        requestAnimationFrame(() => {
+          img.style.transition = 'opacity 300ms cubic-bezier(0.16,1,0.3,1), transform 380ms cubic-bezier(0.16,1,0.3,1)';
+          img.style.opacity = '1';
+          img.style.transform = 'translate3d(0, 0, 0) scale(1)';
+        });
+      }, 120);
+    }
+
+    function openAdminModal(tab = 'upload') {
+      const el = document.getElementById('adminModal');
+      openModalEl(el);
+      updateAuthUI();
+      renderManageList();
+      requestAnimationFrame(() => switchAdminTab(tab));
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function closeAdminModal() {
+      closeModalEl(document.getElementById('adminModal'));
+      state.pendingDeleteId = null;
+    }
+
+    function switchAdminTab(name) {
+      ['upload', 'manage', 'auth'].forEach(t => {
+        document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== name);
+      });
+      updateAdminTabIndicator(name);
+    }
+
+    function readFileAsDataUrl(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = ev => resolve(ev.target.result);
+        reader.onerror = () => reject(new Error('Dosya okunamadı'));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function measureImage(dataUrl) {
+      return new Promise(resolve => {
+        const img = new Image();
+        img.onload = () => resolve({ w: img.naturalWidth, h: img.naturalHeight });
+        img.onerror = () => resolve({ w: 0, h: 0 });
+        img.src = dataUrl;
+      });
+    }
+
+    async function handleMultipleFiles(fileList) {
+      const files = Array.from(fileList || []).filter(f => f && f.type.startsWith('image/'));
+      if (!files.length) {
+        showToast('Lütfen PNG, JPG, WEBP veya GIF görsel seçin.', 'error');
+        return;
+      }
+      if (files.length === 1) {
+        handleFileSelected(files[0]);
+        return;
+      }
+      if (state.isUploading) return;
+
+      const category = document.getElementById('categoryInput').value;
+      const today = new Date().toISOString().slice(0, 10);
+
+      if (state.gh.connected) {
+        state.isUploading = true;
+        const uploaded = [];
+        try {
+          for (let i = 0; i < files.length; i++) {
+            setUploadProgress(true, `${i + 1} / ${files.length} GitHub'a yükleniyor...`, (i / (files.length + 1)) * 100);
+            const file = files[i];
+            const dataUrl = await readFileAsDataUrl(file);
+            const { w, h } = await measureImage(dataUrl);
+            const title = filenameToTitle(file.name);
+            const ext = getFileExt(file.name, 'jpg');
+            const githubPath = `images/${slugify(title)}-${Date.now()}-${i}.${ext}`;
+            await ghApiRequest(`/repos/${state.gh.owner}/${state.gh.repo}/contents/${encodeRepoPath(githubPath)}`, {
+              method: 'PUT',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                message: `Add wallpaper: ${title}`,
+                content: dataUrl.split(',')[1],
+                branch: state.gh.branch
+              })
+            });
+            uploaded.push({
+              id: `wp-${Date.now()}-${i}`,
+              title,
+              category,
+              resolution: detectResLabel(w, h),
+              dimensions: w && h ? `${w}×${h}` : 'Otomatik',
+              tags: [],
+              date: today,
+              url: githubPath,
+              githubPath
+            });
+          }
+          setUploadProgress(true, 'wallpapers.json güncelleniyor...', 92);
+          const nextPublished = [...uploaded, ...state.wallpapers.filter(item => !isLocalOnlyItem(item))];
+          await pushWallpapersJson(nextPublished);
+          setUploadProgress(true, 'Tamamlandı!', 100);
+          state.wallpapers = [...uploaded, ...state.wallpapers];
+          if (!CATEGORIES.includes(category)) CATEGORIES.push(category);
+          buildCategoryButtons();
+          renderGallery();
+          renderManageList();
+          switchAdminTab('manage');
+          if (window.lucide) lucide.createIcons();
+          showToast(`${uploaded.length} görsel canlıya alındı!`, 'success');
+        } catch (err) {
+          showToast(`Yükleme hatası: ${err.message}`, 'error');
+        } finally {
+          setTimeout(() => setUploadProgress(false), 600);
+          state.isUploading = false;
+          document.getElementById('fileInput').value = '';
+        }
+        return;
+      }
+
+      const addedItems = [];
+      for (let i = 0; i < files.length; i++) {
+        const file = files[i];
+        const dataUrl = await readFileAsDataUrl(file);
+        const { w, h } = await measureImage(dataUrl);
+        addedItems.push({
+          id: `local-${Date.now()}-${i}`,
+          title: filenameToTitle(file.name),
+          category,
+          resolution: detectResLabel(w, h),
+          dimensions: w && h ? `${w}×${h}` : 'Otomatik',
+          tags: [],
+          date: today,
+          url: dataUrl,
+          isLocal: true
+        });
+      }
+      state.wallpapers = [...addedItems, ...state.wallpapers];
+      saveLocalWallpapers();
+      renderGallery();
+      renderManageList();
+      switchAdminTab('manage');
+      if (window.lucide) lucide.createIcons();
+      document.getElementById('fileInput').value = '';
+      showToast(`${addedItems.length} görsel yerel eklendi (yayınlamak için Erişim'den bağlan)`, 'info');
+    }
+
+    function handleFileSelected(file) {
+      if (!file || !file.type.startsWith('image/')) {
+        showToast('Lütfen PNG, JPG, WEBP veya GIF görsel seçin.', 'error');
+        return;
+      }
+      state.uploadFile = file;
+      const reader = new FileReader();
+      reader.onload = e => {
+        state.uploadDataUrl = e.target.result;
+        const img = new Image();
+        img.onload = () => {
+          state.uploadDims = `${img.naturalWidth}×${img.naturalHeight}`;
+          document.getElementById('detectedDims').textContent = state.uploadDims;
+          const resSelect = document.getElementById('resLabelInput');
+          if (img.naturalWidth >= 3400 && img.naturalWidth / img.naturalHeight > 2.1) resSelect.value = 'Ultrawide';
+          else if (img.naturalWidth >= 3200) resSelect.value = '4K';
+          else if (img.naturalWidth >= 2200) resSelect.value = '2K';
+          else resSelect.value = '1080p';
+          if (!document.getElementById('titleInput').value.trim()) {
+            document.getElementById('titleInput').value = filenameToTitle(file.name);
+          }
+        };
+        img.src = state.uploadDataUrl;
+        document.getElementById('uploadPreviewImg').src = state.uploadDataUrl;
+        document.getElementById('uploadPreviewWrap').classList.remove('hidden');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function clearSelectedFile() {
+      state.uploadFile = null;
+      state.uploadDataUrl = '';
+      state.uploadDims = '';
+      document.getElementById('fileInput').value = '';
+      document.getElementById('uploadPreviewWrap').classList.add('hidden');
+    }
+
+    async function ghApiRequest(path, options = {}) {
+      const headers = {
+        Accept: 'application/vnd.github+json',
+        ...(state.gh.token ? { Authorization: `Bearer ${state.gh.token}` } : {}),
+        ...(options.headers || {})
+      };
+      const res = await fetch(`https://api.github.com${path}`, { ...options, headers });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        const err = new Error(data.message || `Hata (${res.status})`);
+        err.status = res.status;
+        throw err;
+      }
+      return data;
+    }
+
+    async function pushWallpapersJson(updatedList, retried = false) {
+      const { owner, repo, branch } = state.gh;
+      let sha = null;
+      try {
+        const existing = await ghApiRequest(`/repos/${owner}/${repo}/contents/wallpapers.json?ref=${encodeURIComponent(branch)}`);
+        sha = existing.sha;
+      } catch (e) {}
+      const cleanList = updatedList
+        .filter(w => !isLocalOnlyItem(w))
+        .map(w => ({
+          id: w.id,
+          title: w.title,
+          category: w.category,
+          resolution: w.resolution || 'HD',
+          dimensions: w.dimensions || '',
+          tags: Array.isArray(w.tags) ? w.tags : [],
+          date: w.date || '',
+          url: w.githubPath || w.url
+        }));
+      const encoded = toBase64Utf8(JSON.stringify(cleanList, null, 2) + '\n');
+      const body = { message: 'Update wallpapers.json', content: encoded, branch };
+      if (sha) body.sha = sha;
+      try {
+        await ghApiRequest(`/repos/${owner}/${repo}/contents/wallpapers.json`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(body)
+        });
+      } catch (err) {
+        if (err.status === 409 && !retried) return pushWallpapersJson(updatedList, true);
+        throw err;
+      }
+    }
+
+    async function deleteRepoFile(repoPath, title) {
+      if (!isRepoImagePath(repoPath)) return;
+      const { owner, repo, branch } = state.gh;
+      let fileSha = null;
+      try {
+        const meta = await ghApiRequest(`/repos/${owner}/${repo}/contents/${encodeRepoPath(repoPath)}?ref=${encodeURIComponent(branch)}`);
+        fileSha = meta.sha;
+      } catch (e) {
+        if (e.status === 404) return;
+        throw e;
+      }
+      if (!fileSha) return;
+      await ghApiRequest(`/repos/${owner}/${repo}/contents/${encodeRepoPath(repoPath)}`, {
+        method: 'DELETE',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          message: `Remove wallpaper: ${title || repoPath}`,
+          sha: fileSha,
+          branch
+        })
+      });
+    }
+
+    async function handleUploadSubmit(e) {
+      e.preventDefault();
+      if (state.isUploading) return;
+
+      const title = document.getElementById('titleInput').value.trim();
+      const category = document.getElementById('categoryInput').value;
+      const resolution = document.getElementById('resLabelInput').value;
+      const tags = document.getElementById('tagsInput').value.split(',').map(t => t.trim().toLowerCase()).filter(Boolean);
+      const urlInput = document.getElementById('imageUrlInput').value.trim();
+
+      if (!title || (!state.uploadDataUrl && !urlInput)) {
+        showToast('Başlık ve görsel gerekli.', 'error');
+        return;
+      }
+
+      const btn = document.getElementById('submitUploadBtn');
+      const label = document.getElementById('submitUploadLabel');
+      btn.disabled = true;
+      state.isUploading = true;
+      const today = new Date().toISOString().slice(0, 10);
+      const id = `wp-${Date.now()}`;
+
+      try {
+        if (state.gh.connected) {
+          label.textContent = 'Yükleniyor...';
+          setUploadProgress(true, 'Görsel GitHub deposuna yükleniyor...', 35);
+          let targetUrl = urlInput;
+          if (state.uploadFile && state.uploadDataUrl) {
+            const ext = getFileExt(state.uploadFile.name, 'jpg');
+            targetUrl = `images/${slugify(title)}-${Date.now()}.${ext}`;
+            await ghApiRequest(`/repos/${state.gh.owner}/${state.gh.repo}/contents/${encodeRepoPath(targetUrl)}`, {
+              method: 'PUT',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                message: `Add wallpaper: ${title}`,
+                content: state.uploadDataUrl.split(',')[1],
+                branch: state.gh.branch
+              })
+            });
+          }
+          setUploadProgress(true, 'wallpapers.json güncelleniyor...', 80);
+          const newItem = {
+            id, title, category, resolution,
+            dimensions: state.uploadDims || 'Otomatik',
+            tags, date: today, url: targetUrl, githubPath: targetUrl
+          };
+          const nextList = [newItem, ...state.wallpapers];
+          await pushWallpapersJson(nextList);
+          setUploadProgress(true, 'Yayınlandı!', 100);
+          state.wallpapers = nextList;
+          showToast('Yayınlandı — herkes görebilir!', 'success');
+        } else {
+          const finalUrl = state.uploadDataUrl || urlInput;
+          const newItem = {
+            id: `local-${Date.now()}`, title, category, resolution,
+            dimensions: state.uploadDims || 'Otomatik',
+            tags, date: today, url: finalUrl, isLocal: true
+          };
+          state.wallpapers = [newItem, ...state.wallpapers];
+          saveLocalWallpapers();
+          showToast("Yerel eklendi — yayınlamak için Erişim'den bağlan", 'info');
+        }
+        document.getElementById('uploadForm').reset();
+        clearSelectedFile();
+        renderGallery();
+        renderManageList();
+        switchAdminTab('manage');
+        if (window.lucide) lucide.createIcons();
+      } catch (err) {
+        showToast(`Hata: ${err.message}`, 'error');
+      } finally {
+        setTimeout(() => setUploadProgress(false), 550);
+        btn.disabled = false;
+        state.isUploading = false;
+        updateAuthUI();
+      }
+    }
+
+    async function deleteWallpaper(id) {
+      const target = state.wallpapers.find(w => w.id === id);
+      if (!target) return;
+      const nextList = state.wallpapers.filter(w => w.id !== id);
+      try {
+        if (state.gh.connected && !isLocalOnlyItem(target)) {
+          const repoPath = target.githubPath || target.url;
+          if (isRepoImagePath(repoPath)) await deleteRepoFile(repoPath, target.title);
+          await pushWallpapersJson(nextList);
+          showToast('Kalıcı olarak silindi', 'success');
+        } else {
+          showToast('Kaldırıldı', 'info');
+        }
+        state.wallpapers = nextList;
+        state.favorites.delete(id);
+        state.pendingDeleteId = null;
+        saveFavorites();
+        saveLocalWallpapers();
+        renderGallery();
+        renderManageList();
+        if (window.lucide) lucide.createIcons();
+      } catch (err) {
+        showToast(`Silme hatası: ${err.message}`, 'error');
+      }
+    }
+
+    function exportWallpapersJson() {
+      const data = state.wallpapers
+        .filter(w => !isLocalOnlyItem(w))
+        .map(w => ({
+          id: w.id, title: w.title, category: w.category, resolution: w.resolution || 'HD',
+          dimensions: w.dimensions || '', tags: w.tags || [], date: w.date || '',
+          url: w.githubPath || w.url
+        }));
+      const blob = new Blob([JSON.stringify(data, null, 2) + '\n'], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'wallpapers.json';
+      document.body.appendChild(a); a.click(); a.remove();
+      URL.revokeObjectURL(url);
+      showToast('wallpapers.json indirildi', 'success');
+    }
+
+    async function verifyGithubConnection(silent = false) {
+      const { owner, repo, branch, token } = state.gh;
+      if (!owner || !repo || !token) return false;
+      try {
+        const info = await ghApiRequest(`/repos/${owner}/${repo}`);
+        if (!info.permissions || !(info.permissions.push || info.permissions.admin)) {
+          throw new Error('Bu anahtarın yazma yetkisi yok (Contents: Read and write gerekli).');
+        }
+        state.gh.connected = true;
+        updateAuthUI();
+        if (!silent) {
+          const msgEl = document.getElementById('ghConnectMsg');
+          msgEl.className = 'text-[12px] px-3.5 py-2.5 rounded-xl bg-emerald-500/15 text-emerald-200 border border-emerald-500/25';
+          msgEl.textContent = `Doğrulandı · ${info.full_name} (${branch})`;
+          msgEl.classList.remove('hidden');
+          showToast('Erişim doğrulandı', 'success');
+        }
+        return true;
+      } catch (err) {
+        state.gh.connected = false;
+        updateAuthUI();
+        if (!silent) {
+          const msgEl = document.getElementById('ghConnectMsg');
+          msgEl.className = 'text-[12px] px-3.5 py-2.5 rounded-xl bg-rose-500/15 text-rose-200 border border-rose-500/25';
+          msgEl.textContent = err.message;
+          msgEl.classList.remove('hidden');
+        }
+        return false;
+      }
+    }
+
+    async function handleAuthSubmit(e) {
+      e.preventDefault();
+      const owner = document.getElementById('ghOwner').value.trim();
+      const repo = document.getElementById('ghRepo').value.trim();
+      const branch = document.getElementById('ghBranch').value.trim() || 'main';
+      const token = document.getElementById('ghToken').value.trim();
+      const remember = document.getElementById('ghRemember').checked;
+      const msgEl = document.getElementById('ghConnectMsg');
+      const btn = document.getElementById('ghConnectBtn');
+
+      if (!owner || !repo || !token) {
+        msgEl.className = 'text-[12px] px-3.5 py-2.5 rounded-xl bg-rose-500/15 text-rose-200 border border-rose-500/25';
+        msgEl.textContent = 'Tüm alanları doldurun.';
+        msgEl.classList.remove('hidden');
+        return;
+      }
+      btn.disabled = true;
+      state.gh = { owner, repo, branch, token, connected: false };
+      try {
+        const ok = await verifyGithubConnection(false);
+        if (ok) {
+          if (remember) safeSet(STORAGE_KEYS.ghConfig, JSON.stringify({ owner, repo, branch, token }));
+          else safeDel(STORAGE_KEYS.ghConfig);
+          await loadAutoWallpapers();
+        }
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    function copyWallpaperInfo() {
+      if (state.previewIndex < 0) return;
+      const w = state.wallpapers.find(x => x.id === state.filteredIds[state.previewIndex]);
+      if (!w) return;
+      const text = `${w.title} (${w.resolution || 'HD'})`;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast('Kopyalandı', 'success'), () => fallbackCopy(text));
+      } else fallbackCopy(text);
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); showToast('Kopyalandı', 'success'); } catch (e) {}
+      ta.remove();
+    }
+
+    function syncPopoverChecks() {
+      document.querySelectorAll('.res-opt').forEach(btn => {
+        const active = btn.dataset.res === state.resFilter;
+        btn.querySelector('.check-icon').classList.toggle('opacity-0', !active);
+        btn.classList.toggle('text-white', active);
+        btn.classList.toggle('text-white/75', !active);
+      });
+      document.querySelectorAll('.sort-opt').forEach(btn => {
+        const active = btn.dataset.sort === state.sort;
+        btn.querySelector('.sort-check').classList.toggle('opacity-0', !active);
+        btn.classList.toggle('text-white', active);
+        btn.classList.toggle('text-white/75', !active);
+      });
+      document.getElementById('filterMenuLabel').textContent = state.resFilter === 'all' ? 'Tümü' : state.resFilter;
+      document.getElementById('filterActiveDot').classList.toggle('hidden', state.resFilter === 'all' && state.sort === 'newest');
+    }
+
+    function filenameToTitle(filename) {
+      return String(filename || '')
+        .replace(/\.[^.]+$/, '')
+        .replace(/[-_]+/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim()
+        .split(' ')
+        .map(w => w ? w.charAt(0).toLocaleUpperCase('tr-TR') + w.slice(1) : '')
+        .join(' ') || 'Duvar Kağıdı';
+    }
+
+    function detectResLabel(w, h) {
+      if (!w || !h) return 'HD';
+      if (w >= 3400 && w / h > 2.1) return 'Ultrawide';
+      if (w >= 3200) return '4K';
+      if (w >= 2200) return '2K';
+      if (w >= 1800) return '1080p';
+      return 'HD';
+    }
+
+    function slugify(str) {
+      return String(str || 'aura').toLowerCase()
+        .replace(/ğ/g, 'g').replace(/ü/g, 'u').replace(/ş/g, 's')
+        .replace(/ı/g, 'i').replace(/ö/g, 'o').replace(/ç/g, 'c')
+        .replace(/ə/g, 'e')
+        .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'aura';
+    }
+
+    function escapeHtml(s) {
+      return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function setSearch(val) {
+      state.search = val;
+      document.getElementById('searchInput').value = val;
+      document.getElementById('searchInputMobile').value = val;
+      const clearBtn = document.getElementById('clearSearchBtn');
+      const kbd = document.getElementById('searchKbd');
+      const hasVal = val.length > 0;
+      clearBtn.classList.toggle('hidden', !hasVal);
+      clearBtn.classList.toggle('flex', hasVal);
+      if (kbd) kbd.classList.toggle('opacity-0', hasVal);
+      renderGallery();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function bindEvents() {
+      document.getElementById('searchInput').addEventListener('input', e => setSearch(e.target.value));
+      document.getElementById('searchInputMobile').addEventListener('input', e => setSearch(e.target.value));
+      document.getElementById('clearSearchBtn').addEventListener('click', () => {
+        setSearch('');
+        document.getElementById('searchInput').focus();
+      });
+      document.getElementById('manageSearchInput').addEventListener('input', e => {
+        state.manageSearch = e.target.value;
+        renderManageList();
+      });
+
+      // Scroll efektleri (header cam yoğunluğu + ilerleme çizgisi + yukarı çık)
+      const header = document.getElementById('siteHeader');
+      const prog = document.getElementById('scrollProgress');
+      const topBtn = document.getElementById('scrollTopBtn');
+      let scrollTicking = false;
+      window.addEventListener('scroll', () => {
+        if (scrollTicking) return;
+        scrollTicking = true;
+        requestAnimationFrame(() => {
+          const y = window.scrollY || 0;
+          header.classList.toggle('is-scrolled', y > 24);
+          topBtn.classList.toggle('is-visible', y > 360);
+          const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+          prog.style.transform = `scaleX(${Math.min(1, y / maxScroll)})`;
+          scrollTicking = false;
+        });
+      }, { passive: true });
+      topBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+      // Popover Menü
+      const popBtn = document.getElementById('filterMenuBtn');
+      const pop = document.getElementById('filterPopover');
+      popBtn.addEventListener('click', e => { e.stopPropagation(); pop.classList.toggle('is-open'); });
+      document.addEventListener('click', e => {
+        if (!pop.contains(e.target) && !popBtn.contains(e.target)) pop.classList.remove('is-open');
+      });
+      document.querySelectorAll('.res-opt').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.resFilter = btn.dataset.res;
+          syncPopoverChecks();
+          renderGallery();
+          if (window.lucide) lucide.createIcons();
+          pop.classList.remove('is-open');
+        });
+      });
+      document.querySelectorAll('.sort-opt').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.sort = btn.dataset.sort;
+          syncPopoverChecks();
+          renderGallery();
+          if (window.lucide) lucide.createIcons();
+          pop.classList.remove('is-open');
+        });
+      });
+      document.querySelectorAll('.density-opt').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.density = btn.dataset.density;
+          safeSet(STORAGE_KEYS.density, state.density);
+          applyDensity();
+          pop.classList.remove('is-open');
+        });
+      });
+
+      document.getElementById('resetFiltersBtn').addEventListener('click', () => {
+        state.category = 'Tümü';
+        state.resFilter = 'all';
+        state.sort = 'newest';
+        syncPopoverChecks();
+        updateCategorySelection();
+        setSearch('');
+      });
+
+      document.getElementById('brandBtn').addEventListener('click', () => {
+        state.category = 'Tümü';
+        state.resFilter = 'all';
+        syncPopoverChecks();
+        updateCategorySelection();
+        setSearch('');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      // Quick Look Preview
+      document.getElementById('closePreviewBtn').addEventListener('click', closePreview);
+      document.getElementById('prevWallBtn').addEventListener('click', () => navigatePreview(-1));
+      document.getElementById('nextWallBtn').addEventListener('click', () => navigatePreview(1));
+      document.getElementById('previewFavBtn').addEventListener('click', () => {
+        if (state.previewIndex >= 0) {
+          const btn = document.getElementById('previewFavBtn');
+          btn.classList.remove('heart-pop', 'heart-burst');
+          void btn.offsetWidth;
+          btn.classList.add('heart-pop', 'heart-burst');
+          toggleFavorite(state.filteredIds[state.previewIndex]);
+        }
+      });
+      document.getElementById('copyLinkBtn').addEventListener('click', copyWallpaperInfo);
+      document.getElementById('downloadBtn').addEventListener('click', e => {
+        if (state.previewIndex < 0) return;
+        const w = state.wallpapers.find(x => x.id === state.filteredIds[state.previewIndex]);
+        if (w) {
+          e.preventDefault();
+          downloadWallpaper(w.url, getDownloadFilename(w), e.currentTarget);
+        }
+      });
+      document.getElementById('previewImg').addEventListener('click', e => {
+        if (state.mockMode === 'none') e.currentTarget.classList.toggle('is-zoomed');
+      });
+      document.querySelectorAll('.mock-btn').forEach(btn => {
+        btn.addEventListener('click', () => setMockMode(btn.dataset.mock));
+      });
+      document.getElementById('previewModal').addEventListener('click', e => {
+        if (e.target.id === 'previewModal') closePreview();
+      });
+
+      // Mobilde kaydırmayla önizleme değiştirme
+      let touchStartX = 0;
+      const frameWrap = document.getElementById('previewFrameWrap');
+      frameWrap.addEventListener('touchstart', e => { touchStartX = e.changedTouches[0].clientX; }, { passive: true });
+      frameWrap.addEventListener('touchend', e => {
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        if (Math.abs(dx) > 55) navigatePreview(dx < 0 ? 1 : -1);
+      }, { passive: true });
+
+      // Yönetim Sheet
+      document.getElementById('openAdminBtn').addEventListener('click', () => openAdminModal('upload'));
+      document.getElementById('closeAdminBtn').addEventListener('click', closeAdminModal);
+      document.getElementById('adminModal').addEventListener('click', e => {
+        if (e.target.id === 'adminModal') closeAdminModal();
+      });
+      document.querySelectorAll('.admin-tab').forEach(btn => {
+        btn.addEventListener('click', () => switchAdminTab(btn.dataset.adminTab));
+      });
+
+      // Yükleme
+      const fileInput = document.getElementById('fileInput');
+      const dropZone = document.getElementById('dropZone');
+      fileInput.addEventListener('change', e => handleMultipleFiles(e.target.files));
+      dropZone.addEventListener('dragover', e => { e.preventDefault(); dropZone.classList.add('drop-active'); });
+      dropZone.addEventListener('dragleave', () => dropZone.classList.remove('drop-active'));
+      dropZone.addEventListener('drop', e => {
+        e.preventDefault();
+        dropZone.classList.remove('drop-active');
+        handleMultipleFiles(e.dataTransfer.files);
+      });
+      document.getElementById('clearUploadFileBtn').addEventListener('click', clearSelectedFile);
+      document.getElementById('uploadForm').addEventListener('submit', handleUploadSubmit);
+      document.getElementById('exportJsonBtn').addEventListener('click', exportWallpapersJson);
+
+      // Erişim
+      document.getElementById('authForm').addEventListener('submit', handleAuthSubmit);
+      document.getElementById('ghDisconnectBtn').addEventListener('click', () => {
+        state.gh.connected = false;
+        state.gh.token = '';
+        document.getElementById('ghToken').value = '';
+        safeDel(STORAGE_KEYS.ghConfig);
+        document.getElementById('ghConnectMsg').classList.add('hidden');
+        updateAuthUI();
+        showToast('Bağlantı kesildi', 'info');
+      });
+
+      // Klavye kısayolları
+      window.addEventListener('resize', () => {
+        updateCategorySelection();
+        if (document.getElementById('adminModal').classList.contains('is-open')) {
+          const activeTab = document.querySelector('.admin-tab.text-black');
+          if (activeTab) updateAdminTabIndicator(activeTab.dataset.adminTab);
+        }
+      });
+      document.addEventListener('keydown', e => {
+        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+          e.preventDefault();
+          document.getElementById('searchInput').focus();
+          return;
+        }
+        if (e.key === 'Escape') {
+          pop.classList.remove('is-open');
+          if (document.getElementById('previewModal').classList.contains('is-open')) closePreview();
+          if (document.getElementById('adminModal').classList.contains('is-open')) closeAdminModal();
+        } else if (document.getElementById('previewModal').classList.contains('is-open')) {
+          if (e.key === 'ArrowLeft') navigatePreview(-1);
+          if (e.key === 'ArrowRight') navigatePreview(1);
+        }
+      });
+    }
+
+    async function scanImagesFolder(owner, repo, folderPath = 'images', categoryOverride = null) {
+      const found = [];
+      try {
+        const headers = { Accept: 'application/vnd.github+json' };
+        if (state.gh.token) headers.Authorization = `Bearer ${state.gh.token}`;
+        const refQuery = state.gh.branch ? `?ref=${encodeURIComponent(state.gh.branch)}` : '';
+        const res = await fetch(`https://api.github.com/repos/${owner}/${repo}/contents/${encodeRepoPath(folderPath)}${refQuery}`, { headers });
+        if (!res.ok) return found;
+        const entries = await res.json();
+        if (!Array.isArray(entries)) return found;
+        for (const entry of entries) {
+          if (entry.type === 'file' && IMAGE_EXT_RE.test(entry.name)) {
+            const cat = categoryOverride || 'Minimal';
+            found.push({
+              id: 'auto-' + slugify(entry.path),
+              title: filenameToTitle(entry.name),
+              category: cat,
+              resolution: 'HD',
+              dimensions: 'Otomatik',
+              tags: [],
+              date: new Date().toISOString().slice(0, 10),
+              url: entry.path,
+              githubPath: entry.path
+            });
+          } else if (entry.type === 'dir') {
+            const subCat = filenameToTitle(entry.name);
+            const subItems = await scanImagesFolder(owner, repo, entry.path, subCat);
+            found.push(...subItems);
+          }
+        }
+      } catch (e) {}
+      return found;
+    }
+
+    function applyMergedWallpapers(byUrl) {
+      const locals = state.wallpapers.filter(isLocalOnlyItem);
+      const merged = Array.from(byUrl.values());
+      merged.forEach(item => {
+        if (item.category && !CATEGORIES.includes(item.category)) {
+          CATEGORIES.push(item.category);
+        }
+      });
+      state.wallpapers = [...locals, ...merged];
+      buildCategoryButtons();
+      renderGallery();
+      renderManageList();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    async function loadAutoWallpapers() {
+      const byUrl = new Map();
+      let jsonLoaded = false;
+
+      try {
+        const res = await fetch('wallpapers.json?t=' + Date.now(), { cache: 'no-store' });
+        if (res.ok) {
+          const data = await res.json();
+          if (Array.isArray(data)) {
+            jsonLoaded = true;
+            data.forEach(item => {
+              if (item && item.url) byUrl.set(item.url, item);
+            });
+          }
+        }
+      } catch (e) {}
+
+      if (jsonLoaded) applyMergedWallpapers(byUrl);
+
+      const repoInfo = detectGithubRepoFromLocation();
+      if (repoInfo && (state.gh.connected || byUrl.size === 0)) {
+        const scanned = await scanImagesFolder(repoInfo.owner, repoInfo.repo, 'images');
+        let changed = false;
+        scanned.forEach(item => {
+          if (!byUrl.has(item.url)) {
+            byUrl.set(item.url, item);
+            changed = true;
+          }
+        });
+        if (changed || !jsonLoaded) applyMergedWallpapers(byUrl);
+      }
+    }
+
+    initState();
+    buildCategoryButtons();
+    syncPopoverChecks();
+    bindEvents();
+    updateAuthUI();
+    renderGallery();
+    renderManageList();
+    if (window.lucide) lucide.createIcons();
+    requestAnimationFrame(() => updateCategorySelection());
+
+    (async function boot() {
+      if (state.gh.owner && state.gh.repo && state.gh.token) {
+        await verifyGithubConnection(true);
+      }
+      await loadAutoWallpapers();
+    })();
+  </script>
+</body>
+</html>
