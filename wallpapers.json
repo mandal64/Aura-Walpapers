@@ -1,5 +1,15 @@
 [
   {
+    "id": "wp-1798561892380",
+    "title": "Frost Web",
+    "category": "Doğa",
+    "resolution": "1080p",
+    "dimensions": "1920×1080",
+    "tags": [],
+    "date": "2026-12-29",
+    "url": "images/frost-web-1798561892381.png"
+  },
+  {
     "id": "wp-1798561703722",
     "title": "Blue Static",
     "category": "Soyut",
@@ -38,15 +48,5 @@
     "tags": [],
     "date": "2026-12-29",
     "url": "images/pixel-mercedes-1798561395367.png"
-  },
-  {
-    "id": "auto-images-blue-static-1798561676505-png",
-    "title": "Blue Static 1798561676505",
-    "category": "Minimal",
-    "resolution": "1080p",
-    "dimensions": "1920×1080",
-    "tags": [],
-    "date": "2026-12-29",
-    "url": "images/blue-static-1798561676505.png"
   }
 ]
