@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="tr" class="dark">
+<html lang="en" class="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Aura — Duvar Kağıtları</title>
+  <title>Aura — Wallpapers</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <style>
@@ -31,7 +31,7 @@
       scroll-behavior: smooth;
     }
 
-    /* Çok ince film grain dokusu */
+    /* Subtle film grain texture */
     .noise-overlay {
       position: fixed;
       inset: 0;
@@ -43,7 +43,7 @@
       background-size: 200px 200px;
     }
 
-    /* İnce üst kaydırma ilerleme çizgisi */
+    /* Thin scroll progress line */
     #scrollProgress {
       position: fixed;
       top: 0;
@@ -59,7 +59,7 @@
       will-change: transform;
     }
 
-    /* Ambient Mesh Işıkları */
+    /* Ambient Mesh Lights */
     .ambient-orb {
       position: fixed;
       border-radius: 9999px;
@@ -110,7 +110,7 @@
       100% { transform: translate3d(-2vw, 3.5vh, 0) scale(1.1); }
     }
 
-    /* Canlı Nabız Noktası */
+    /* Live Pulse Dot */
     @keyframes pulseDot {
       0%, 100% { transform: scale(1); opacity: 0.85; box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.45); }
       50% { transform: scale(1.12); opacity: 1; box-shadow: 0 0 0 5px rgba(255, 255, 255, 0); }
@@ -186,7 +186,7 @@
     }
     .seg-btn:active { transform: scale(0.94); }
 
-    /* Hero Giriş Stagger + Subtle Shimmer */
+    /* Hero Entrance Stagger + Subtle Shimmer */
     @keyframes heroFade {
       from { opacity: 0; transform: translate3d(0, 20px, 0) scale(0.985); filter: blur(6px); }
       to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); filter: blur(0); }
@@ -200,7 +200,7 @@
     .hero-delay-3 { animation-delay: 230ms; }
     .hero-delay-4 { animation-delay: 310ms; }
 
-    /* İstatistik Hapı */
+    /* Stat Pill */
     .stat-pill {
       transition: transform 240ms var(--ease-spring), background-color 240ms var(--ease-apple), border-color 240ms var(--ease-apple);
     }
@@ -210,7 +210,7 @@
       border-color: rgba(255, 255, 255, 0.16);
     }
 
-    /* Kart Giriş, 3D Tilt & İmleç Takip Işığı */
+    /* Card Entrance, 3D Tilt & Cursor Light */
     @keyframes cardEnter {
       from {
         opacity: 0;
@@ -247,7 +247,7 @@
     .wp-card:hover .wp-frame {
       box-shadow: 0 28px 65px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.2);
     }
-    /* İmleci takip eden cam parlama */
+    /* Cursor-following glass glare */
     .wp-glare {
       position: absolute;
       inset: 0;
@@ -260,7 +260,7 @@
     }
     .wp-card:hover .wp-glare { opacity: 1; }
 
-    /* Görsel blur-up yükleme geçişi */
+    /* Image blur-up loading transition */
     .wp-img {
       opacity: 0;
       filter: blur(10px) saturate(0.85);
@@ -289,7 +289,7 @@
       transform: translate3d(0, 0, 0);
     }
 
-    /* Favori Kalp Burst Mikro Animasyonu */
+    /* Favorite Heart Burst Micro Animation */
     @keyframes heartPop {
       0% { transform: scale(1); }
       35% { transform: scale(1.32); }
@@ -311,14 +311,14 @@
       pointer-events: none;
     }
 
-    /* Buton Basım Hissi */
+    /* Button Press Feedback */
     .tap-btn {
       transition: transform 160ms var(--ease-spring), background-color 220ms var(--ease-apple), color 220ms var(--ease-apple), opacity 220ms var(--ease-apple), border-color 220ms var(--ease-apple), box-shadow 220ms var(--ease-apple);
     }
     .tap-btn:hover { transform: translateY(-0.5px); }
     .tap-btn:active { transform: scale(0.94); }
 
-    /* Modal / Sheet Geçişleri */
+    /* Modal / Sheet Transitions */
     .modal-backdrop {
       opacity: 0;
       pointer-events: none;
@@ -379,7 +379,7 @@
       transform: scale(1.012);
     }
 
-    /* Yükleme İlerleme Çubuğu */
+    /* Upload Progress Bar */
     .progress-bar-fill {
       background: linear-gradient(90deg, #60a5fa, #c084fc, #34d399);
       background-size: 200% 100%;
@@ -400,12 +400,12 @@
       to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); filter: blur(0); }
     }
 
-    /* Önizleme Ambient Renk Halesi */
+    /* Preview Ambient Color Halo */
     #previewAmbientImg {
       transition: opacity 500ms var(--ease-apple);
     }
 
-    /* Önizleme Cihaz Çerçeveleri */
+    /* Preview Device Frames */
     #previewFrameWrap {
       transition: max-width 420ms var(--ease-spring), border-radius 420ms var(--ease-spring), box-shadow 420ms var(--ease-apple);
     }
@@ -428,7 +428,7 @@
       cursor: zoom-out;
     }
 
-    /* Yukarı Çık Butonu */
+    /* Scroll to Top Button */
     #scrollTopBtn {
       opacity: 0;
       transform: translate3d(0, 12px, 0) scale(0.9);
@@ -471,16 +471,16 @@
 </head>
 <body class="min-h-screen flex flex-col relative">
 
-  <!-- İnce Kaydırma İlerleme Çizgisi -->
+  <!-- Thin Scroll Progress Line -->
   <div id="scrollProgress" aria-hidden="true"></div>
 
-  <!-- Film Grain Dokusu & Ambient Mesh Işıkları -->
+  <!-- Film Grain & Ambient Mesh Lights -->
   <div class="noise-overlay" aria-hidden="true"></div>
   <div class="ambient-orb ambient-orb-1" aria-hidden="true"></div>
   <div class="ambient-orb ambient-orb-2" aria-hidden="true"></div>
   <div class="ambient-orb ambient-orb-3" aria-hidden="true"></div>
 
-  <!-- Yüzen Cam Üst Menü -->
+  <!-- Floating Glass Header -->
   <header id="siteHeader" class="sticky top-0 z-30 pt-4 px-4 sm:px-6 pointer-events-none">
     <nav class="max-w-5xl mx-auto py-1.5 pl-3.5 pr-2 rounded-full glass-bar flex items-center justify-between gap-3 pointer-events-auto">
       <button id="brandBtn" type="button" class="tap-btn flex items-center gap-2.5 shrink-0 text-left group">
@@ -490,34 +490,34 @@
         <span class="text-[15px] font-semibold tracking-tight text-white">Aura</span>
       </button>
 
-      <!-- Minimal Arama Hapı (⌘K Kısayollu) -->
+      <!-- Minimal Search Pill (⌘K Shortcut) -->
       <div class="flex-1 max-w-xs hidden sm:block">
         <div class="relative group">
           <i data-lucide="search" class="w-3.5 h-3.5 text-white/45 group-focus-within:text-white/80 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none transition-colors"></i>
-          <input id="searchInput" type="search" placeholder="Koleksiyonda ara..."
+          <input id="searchInput" type="search" placeholder="Search collection..."
             class="w-full h-9 pl-9 pr-12 rounded-full bg-white/[0.06] hover:bg-white/[0.09] focus:bg-white/[0.12] border border-white/[0.06] focus:border-white/25 text-[13px] text-white placeholder-white/40 focus:outline-none focus:ring-2 focus:ring-white/10 transition" />
           <kbd id="searchKbd" class="hidden md:inline-flex items-center px-1.5 py-0.5 rounded-md bg-white/[0.07] border border-white/[0.1] text-[10px] font-medium text-white/45 absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none">⌘K</kbd>
-          <button id="clearSearchBtn" type="button" aria-label="Aramayı temizle"
+          <button id="clearSearchBtn" type="button" aria-label="Clear search"
             class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-white/15 hover:bg-white/25 text-white/80 items-center justify-center transition">
             <i data-lucide="x" class="w-3 h-3"></i>
           </button>
         </div>
       </div>
 
-      <!-- Sağ Menü Kontrolleri -->
+      <!-- Right Menu Controls -->
       <div class="flex items-center gap-1.5 shrink-0">
-        <!-- Görünüm / Filtre / Sıralama Popover -->
+        <!-- View / Filter / Sort Popover -->
         <div class="relative">
-          <button id="filterMenuBtn" type="button" aria-label="Filtrele ve sırala"
+          <button id="filterMenuBtn" type="button" aria-label="Filter and sort"
             class="tap-btn h-9 px-3 rounded-full hover:bg-white/[0.09] text-white/80 hover:text-white inline-flex items-center gap-1.5 text-[13px] font-medium border border-transparent hover:border-white/[0.08]">
             <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i>
-            <span id="filterMenuLabel" class="hidden md:inline">Tümü</span>
+            <span id="filterMenuLabel" class="hidden md:inline">All</span>
             <span id="filterActiveDot" class="hidden w-1.5 h-1.5 rounded-full bg-sky-400"></span>
           </button>
           <div id="filterPopover" class="apple-menu absolute right-0 top-12 w-56 p-1.5 rounded-2xl glass-sheet z-40">
-            <div class="px-2.5 pt-1.5 pb-1 text-[10.5px] font-semibold text-white/40 uppercase tracking-wider">Çözünürlük</div>
+            <div class="px-2.5 pt-1.5 pb-1 text-[10.5px] font-semibold text-white/40 uppercase tracking-wider">Resolution</div>
             <button type="button" data-res="all" class="res-opt w-full px-2.5 py-2 rounded-xl text-left text-[13px] flex items-center justify-between text-white hover:bg-white/10 transition">
-              <span>Tümü</span>
+              <span>All</span>
               <i data-lucide="check" class="w-3.5 h-3.5 text-white check-icon"></i>
             </button>
             <button type="button" data-res="4K" class="res-opt w-full px-2.5 py-2 rounded-xl text-left text-[13px] flex items-center justify-between text-white/80 hover:bg-white/10 transition">
@@ -537,27 +537,27 @@
               <i data-lucide="check" class="w-3.5 h-3.5 text-white check-icon opacity-0"></i>
             </button>
             <div class="my-1.5 border-t border-white/[0.08]"></div>
-            <div class="px-2.5 pt-0.5 pb-1 text-[10.5px] font-semibold text-white/40 uppercase tracking-wider">Sıralama</div>
+            <div class="px-2.5 pt-0.5 pb-1 text-[10.5px] font-semibold text-white/40 uppercase tracking-wider">Sort</div>
             <button type="button" data-sort="newest" class="sort-opt w-full px-2.5 py-2 rounded-xl text-left text-[13px] flex items-center justify-between text-white hover:bg-white/10 transition">
-              <span>En Yeni</span>
+              <span>Newest</span>
               <i data-lucide="check" class="w-3.5 h-3.5 text-white sort-check"></i>
             </button>
             <button type="button" data-sort="title" class="sort-opt w-full px-2.5 py-2 rounded-xl text-left text-[13px] flex items-center justify-between text-white/80 hover:bg-white/10 transition">
-              <span>İsme Göre (A-Z)</span>
+              <span>Name (A-Z)</span>
               <i data-lucide="check" class="w-3.5 h-3.5 text-white sort-check opacity-0"></i>
             </button>
             <div class="my-1.5 border-t border-white/[0.08]"></div>
-            <div class="px-2.5 pt-0.5 pb-1.5 text-[10.5px] font-semibold text-white/40 uppercase tracking-wider">Izgara Düzeni</div>
+            <div class="px-2.5 pt-0.5 pb-1.5 text-[10.5px] font-semibold text-white/40 uppercase tracking-wider">Grid Layout</div>
             <div class="grid grid-cols-3 gap-1 px-1 pb-1">
-              <button type="button" data-density="cinema" class="density-opt tap-btn h-8 rounded-lg text-[11.5px] font-medium text-white/65 hover:text-white hover:bg-white/10">Geniş</button>
-              <button type="button" data-density="balanced" class="density-opt tap-btn h-8 rounded-lg text-[11.5px] font-medium bg-white/15 text-white">Dengeli</button>
-              <button type="button" data-density="compact" class="density-opt tap-btn h-8 rounded-lg text-[11.5px] font-medium text-white/65 hover:text-white hover:bg-white/10">Kompakt</button>
+              <button type="button" data-density="cinema" class="density-opt tap-btn h-8 rounded-lg text-[11.5px] font-medium text-white/65 hover:text-white hover:bg-white/10">Wide</button>
+              <button type="button" data-density="balanced" class="density-opt tap-btn h-8 rounded-lg text-[11.5px] font-medium bg-white/15 text-white">Balanced</button>
+              <button type="button" data-density="compact" class="density-opt tap-btn h-8 rounded-lg text-[11.5px] font-medium text-white/65 hover:text-white hover:bg-white/10">Compact</button>
             </div>
           </div>
         </div>
 
-        <!-- Sahip Erişimi (Minimal Kilit İkonu) -->
-        <button id="openAdminBtn" type="button" aria-label="Özel Yönetim" title="Özel Yönetim"
+        <!-- Owner Access (Minimal Lock Icon) -->
+        <button id="openAdminBtn" type="button" aria-label="Library Management" title="Library Management"
           class="tap-btn relative w-9 h-9 rounded-full bg-white/[0.08] hover:bg-white/[0.16] border border-white/[0.09] flex items-center justify-center text-white/85 hover:text-white">
           <i data-lucide="lock" class="w-3.5 h-3.5"></i>
           <span id="connectedDot" class="hidden emerald-pulse absolute top-1.5 right-1.5 w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
@@ -565,37 +565,37 @@
       </div>
     </nav>
 
-    <!-- Mobil Arama -->
+    <!-- Mobile Search -->
     <div class="sm:hidden max-w-5xl mx-auto mt-2.5 pointer-events-auto">
       <div class="relative">
         <i data-lucide="search" class="w-3.5 h-3.5 text-white/45 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
-        <input id="searchInputMobile" type="search" placeholder="Duvar kağıdı ara..."
+        <input id="searchInputMobile" type="search" placeholder="Search wallpapers..."
           class="w-full h-9 pl-9 pr-4 rounded-full glass-pill text-[13px] text-white placeholder-white/40 focus:outline-none focus:border-white/25 transition" />
       </div>
     </div>
   </header>
 
-  <!-- Ana İçerik -->
+  <!-- Main Content -->
   <main class="relative z-10 flex-1 max-w-7xl w-full mx-auto px-4 sm:px-8 pt-10 sm:pt-16 pb-24">
-    <!-- Hero Başlık Bölümü -->
+    <!-- Hero Heading -->
     <section class="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
       <div class="hero-anim inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full glass-pill text-[11.5px] sm:text-[12px] text-white/75 font-normal tracking-tight mb-5 max-w-full">
         <span class="pulse-dot w-1.5 h-1.5 rounded-full bg-white/85 shrink-0"></span>
-        <span>Tüm görseller bu siteye özel olarak tek tek hazırlanır; başka yerde görürseniz buradan alınmıştır.</span>
+        <span>Curated wallpapers, designed to look exceptional on every screen.</span>
       </div>
       <h1 class="hero-anim hero-delay-1 text-4xl sm:text-[54px] font-semibold tracking-tight leading-[1.06] bg-gradient-to-b from-white via-white to-white/60 bg-clip-text text-transparent">
-        Masaüstü için seçilmiş sahneler.
+        Curated scenes for your desktop.
       </h1>
       <p class="hero-anim hero-delay-2 mt-4 text-[15px] sm:text-[17px] text-white/55 font-normal leading-relaxed max-w-xl mx-auto">
-        Sade, keskin ve yüksek çözünürlüklü duvar kağıdı koleksiyonu.
+        A clean, crisp collection of high-resolution wallpapers.
       </p>
 
-      <!-- Canlı Koleksiyon İstatistikleri -->
+      <!-- Collection Statistics -->
       <div class="hero-anim hero-delay-3 mt-6 inline-flex flex-wrap items-center justify-center gap-2">
         <span class="stat-pill inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/[0.045] border border-white/[0.08] text-[12px] text-white/65">
           <i data-lucide="layers" class="w-3.5 h-3.5 text-sky-300/80"></i>
           <strong id="statTotal" class="text-white font-semibold tabular-nums">0</strong>
-          <span>görsel</span>
+          <span>wallpapers</span>
         </span>
         <span class="stat-pill inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/[0.045] border border-white/[0.08] text-[12px] text-white/65">
           <i data-lucide="sparkles" class="w-3.5 h-3.5 text-violet-300/80"></i>
@@ -605,37 +605,37 @@
         <span class="stat-pill inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/[0.045] border border-white/[0.08] text-[12px] text-white/65">
           <i data-lucide="heart" class="w-3.5 h-3.5 text-rose-300/80"></i>
           <strong id="statFavs" class="text-white font-semibold tabular-nums">0</strong>
-          <span>favori</span>
+          <span>favorites</span>
         </span>
       </div>
     </section>
 
-    <!-- Apple Segmented Kategori Kontrolü -->
+    <!-- Apple Segmented Category Control -->
     <section class="hero-anim hero-delay-4 flex flex-col items-center gap-3 mb-9 sm:mb-12">
       <div class="max-w-full overflow-x-auto no-scrollbar px-1 py-1">
         <div id="categoryTrack" class="seg-track">
           <div id="categoryIndicator" class="seg-indicator"></div>
         </div>
       </div>
-      <!-- Aktif Filtre Çipleri -->
+      <!-- Active Filter Chips -->
       <div id="activeFiltersRow" class="hidden flex-wrap items-center justify-center gap-2 text-[12px]"></div>
     </section>
 
     <!-- Galeri Grid -->
     <section id="galleryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-8 transition-all duration-300"></section>
 
-    <!-- Boş Durum -->
+    <!-- Empty State -->
     <section id="emptyState" class="hidden py-24 text-center">
       <div class="empty-float w-16 h-16 mx-auto rounded-3xl glass-pill flex items-center justify-center mb-5 shadow-2xl">
         <i data-lucide="image" class="w-6 h-6 text-white/50"></i>
       </div>
-      <p id="emptyTitle" class="text-[16px] font-semibold text-white/90 tracking-tight">Henüz duvar kağıdı yok</p>
+      <p id="emptyTitle" class="text-[16px] font-semibold text-white/90 tracking-tight">No wallpapers yet</p>
       <p id="emptyDesc" class="text-[13.5px] text-white/45 mt-1.5 max-w-sm mx-auto leading-relaxed">
-        Kilit ikonundan GitHub'a bağlanarak veya depodaki images/ klasörüne görsel ekleyerek yayınlayabilirsin.
+        Connect GitHub from the lock icon or add images to the repository's images/ folder to publish.
       </p>
       <button id="resetFiltersBtn" type="button"
         class="hidden tap-btn mt-6 h-9 px-5 rounded-full bg-white text-black text-[13px] font-semibold shadow-lg">
-        Filtreleri Temizle
+        Clear Filters
       </button>
     </section>
   </main>
@@ -649,41 +649,41 @@
     </div>
   </footer>
 
-  <!-- Yukarı Çık Butonu -->
-  <button id="scrollTopBtn" type="button" aria-label="Yukarı çık"
+  <!-- Scroll to Top Button -->
+  <button id="scrollTopBtn" type="button" aria-label="Scroll to top"
     class="tap-btn fixed bottom-6 right-6 z-30 w-10 h-10 rounded-full glass-bar flex items-center justify-center text-white/80 hover:text-white">
     <i data-lucide="arrow-up" class="w-4 h-4"></i>
   </button>
 
-  <!-- Tam Ekran Quick Look Önizleme (Studio Mode) -->
+  <!-- Fullscreen Quick Look Preview (Studio Mode) -->
   <div id="previewModal" class="modal-backdrop fixed inset-0 z-50 bg-black/88 backdrop-blur-2xl flex items-center justify-center p-3 sm:p-8 overflow-hidden">
-    <!-- Ambient Renk Halesi (Görselin kendi rengi) -->
+    <!-- Ambient Color Halo -->
     <img id="previewAmbientImg" src="" alt="" aria-hidden="true"
       class="pointer-events-none select-none absolute inset-0 w-full h-full object-cover blur-[90px] scale-125 opacity-25 saturate-150" />
     <div class="pointer-events-none absolute inset-0 bg-black/45"></div>
 
     <div class="modal-surface relative z-10 w-full max-w-5xl flex flex-col items-center gap-4">
-      <!-- Görsel & Cihaz Çerçevesi Alanı -->
+      <!-- Image & Device Frame -->
       <div id="previewFrameWrap" class="relative w-full rounded-[24px] overflow-hidden bg-black/60 shadow-2xl ring-1 ring-white/15">
         <img id="previewImg" src="" alt=""
           class="w-full max-h-[70vh] object-contain mx-auto block cursor-zoom-in transition-transform duration-500 ease-out" />
 
-        <!-- Telefon Kilit Ekranı Önizleme Katmanı -->
+        <!-- Phone Lock Screen Preview -->
         <div id="phoneMockOverlay" class="hidden pointer-events-none absolute inset-0 flex flex-col items-center justify-between py-10 px-6 bg-gradient-to-b from-black/25 via-transparent to-black/35">
           <div class="text-center drop-shadow-lg">
-            <div class="text-[11px] font-medium tracking-wider text-white/85 uppercase" id="mockDateLabel">Salı, 29 Aralık</div>
+            <div class="text-[11px] font-medium tracking-wider text-white/85 uppercase" id="mockDateLabel">Tuesday, December 29</div>
             <div class="text-[54px] font-semibold leading-none tracking-tight text-white mt-1" id="mockTimeLabel">19:45</div>
           </div>
           <div class="w-28 h-1 rounded-full bg-white/75"></div>
         </div>
 
-        <!-- Masaüstü Önizleme Katmanı -->
+        <!-- Desktop Preview -->
         <div id="desktopMockOverlay" class="hidden pointer-events-none absolute inset-0 flex flex-col justify-between">
           <div class="h-7 px-3.5 bg-black/35 backdrop-blur-md flex items-center justify-between text-[11px] font-medium text-white/90">
             <div class="flex items-center gap-3">
               <span class="font-semibold">Aura</span>
-              <span class="text-white/70">Dosya</span>
-              <span class="text-white/70">Görünüm</span>
+              <span class="text-white/70">File</span>
+              <span class="text-white/70">View</span>
             </div>
             <span id="mockDesktopTime">19:45</span>
           </div>
@@ -699,21 +699,21 @@
         </div>
 
         <!-- Kontroller -->
-        <button id="closePreviewBtn" type="button" aria-label="Kapat"
+        <button id="closePreviewBtn" type="button" aria-label="Close"
           class="tap-btn absolute top-3.5 right-3.5 w-9 h-9 rounded-full bg-black/55 hover:bg-black/80 backdrop-blur-md border border-white/15 flex items-center justify-center text-white z-10">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
-        <button id="prevWallBtn" type="button" aria-label="Önceki"
+        <button id="prevWallBtn" type="button" aria-label="Previous"
           class="tap-btn absolute left-3.5 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/45 hover:bg-black/75 backdrop-blur-md border border-white/15 flex items-center justify-center text-white z-10">
           <i data-lucide="chevron-left" class="w-5 h-5"></i>
         </button>
-        <button id="nextWallBtn" type="button" aria-label="Sonraki"
+        <button id="nextWallBtn" type="button" aria-label="Next"
           class="tap-btn absolute right-3.5 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/45 hover:bg-black/75 backdrop-blur-md border border-white/15 flex items-center justify-center text-white z-10">
           <i data-lucide="chevron-right" class="w-5 h-5"></i>
         </button>
       </div>
 
-      <!-- Yüzen Alt Stüdyo Kontrol Hapı -->
+      <!-- Floating Studio Control Bar -->
       <div class="w-full max-w-3xl px-4 py-2.5 rounded-3xl sm:rounded-full glass-bar flex flex-wrap items-center justify-between gap-3">
         <div class="min-w-0 pl-1 flex-1">
           <div class="flex items-center gap-2 min-w-0">
@@ -724,53 +724,53 @@
         </div>
 
         <div class="flex items-center gap-1.5 shrink-0 flex-wrap">
-          <!-- Önizleme Modları -->
+          <!-- Preview Modes -->
           <div class="inline-flex items-center p-0.5 rounded-full bg-white/[0.06] border border-white/[0.08]">
-            <button type="button" data-mock="none" title="Normal görünüm"
+            <button type="button" data-mock="none" title="Normal view"
               class="mock-btn tap-btn w-8 h-8 rounded-full bg-white text-black flex items-center justify-center">
               <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
             </button>
-            <button type="button" data-mock="desktop" title="Masaüstü önizleme"
+            <button type="button" data-mock="desktop" title="Desktop preview"
               class="mock-btn tap-btn w-8 h-8 rounded-full text-white/65 hover:text-white flex items-center justify-center">
               <i data-lucide="monitor" class="w-3.5 h-3.5"></i>
             </button>
-            <button type="button" data-mock="phone" title="Telefon kilit ekranı önizleme"
+            <button type="button" data-mock="phone" title="Phone lock screen preview"
               class="mock-btn tap-btn w-8 h-8 rounded-full text-white/65 hover:text-white flex items-center justify-center">
               <i data-lucide="smartphone" class="w-3.5 h-3.5"></i>
             </button>
           </div>
 
-          <button id="previewFavBtn" type="button" aria-label="Favori"
+          <button id="previewFavBtn" type="button" aria-label="Favorite"
             class="tap-btn relative w-9 h-9 rounded-full bg-white/[0.08] hover:bg-white/[0.16] flex items-center justify-center text-white/85">
             <i data-lucide="heart" class="w-4 h-4"></i>
           </button>
-          <button id="copyLinkBtn" type="button" aria-label="Bilgi Kopyala"
+          <button id="copyLinkBtn" type="button" aria-label="Copy wallpaper info"
             class="tap-btn w-9 h-9 rounded-full bg-white/[0.08] hover:bg-white/[0.16] flex items-center justify-center text-white/85">
             <i data-lucide="copy" class="w-4 h-4"></i>
           </button>
           <a id="downloadBtn" href="#" download="aura-wallpaper.jpg"
             class="tap-btn inline-flex items-center gap-1.5 h-9 px-4 rounded-full bg-white text-black hover:bg-white/90 text-[13px] font-semibold shadow-lg">
             <i data-lucide="download" class="w-3.5 h-3.5"></i>
-            <span id="downloadBtnLabel">İndir</span>
+            <span id="downloadBtnLabel">Download</span>
           </a>
         </div>
       </div>
 
-      <!-- Etiketler -->
+      <!-- Tags -->
       <div id="previewTagsRow" class="hidden flex-wrap items-center justify-center gap-1.5"></div>
     </div>
   </div>
 
-  <!-- Özel Yönetim Sheet -->
+  <!-- Library Management Sheet -->
   <div id="adminModal" class="modal-backdrop fixed inset-0 z-50 bg-black/72 backdrop-blur-xl flex items-center justify-center p-3 sm:p-6">
     <div class="modal-surface w-full max-w-xl glass-sheet rounded-[30px] overflow-hidden flex flex-col max-h-[88vh]">
-      <!-- Başlık -->
+      <!-- Heading -->
       <div class="px-6 pt-5 pb-4 flex items-center justify-between border-b border-white/[0.07]">
         <div>
-          <h2 class="text-[17px] font-semibold text-white tracking-tight">Kütüphane Yönetimi</h2>
-          <p id="adminStatusSubtitle" class="text-[12px] text-white/45 mt-0.5">Yalnızca yetkili erişim</p>
+          <h2 class="text-[17px] font-semibold text-white tracking-tight">Library Management</h2>
+          <p id="adminStatusSubtitle" class="text-[12px] text-white/45 mt-0.5">Authorized access only</p>
         </div>
-        <button id="closeAdminBtn" type="button" aria-label="Kapat"
+        <button id="closeAdminBtn" type="button" aria-label="Close"
           class="tap-btn w-8 h-8 rounded-full bg-white/[0.08] hover:bg-white/[0.16] flex items-center justify-center text-white/80">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
@@ -780,14 +780,14 @@
       <div class="px-6 pt-4">
         <div class="seg-track w-full grid grid-cols-3 text-center">
           <div id="adminTabIndicator" class="seg-indicator"></div>
-          <button data-admin-tab="upload" type="button" class="admin-tab seg-btn h-8 text-[13px] font-medium text-black">Ekle</button>
-          <button data-admin-tab="manage" type="button" class="admin-tab seg-btn h-8 text-[13px] font-medium text-white/65">Yönet (<span id="manageCount">0</span>)</button>
-          <button data-admin-tab="auth" type="button" class="admin-tab seg-btn h-8 text-[13px] font-medium text-white/65">Erişim</button>
+          <button data-admin-tab="upload" type="button" class="admin-tab seg-btn h-8 text-[13px] font-medium text-black">Upload</button>
+          <button data-admin-tab="manage" type="button" class="admin-tab seg-btn h-8 text-[13px] font-medium text-white/65">Manage (<span id="manageCount">0</span>)</button>
+          <button data-admin-tab="auth" type="button" class="admin-tab seg-btn h-8 text-[13px] font-medium text-white/65">Access</button>
         </div>
       </div>
 
       <div class="p-6 overflow-y-auto flex-1 space-y-4">
-        <!-- Sekme: Ekle -->
+        <!-- Upload Tab -->
         <div id="tab-upload" class="tab-panel space-y-4">
           <form id="uploadForm" class="space-y-4">
             <label for="fileInput" id="dropZone"
@@ -795,15 +795,15 @@
               <div class="w-11 h-11 rounded-2xl bg-white/[0.08] group-hover:bg-white/[0.14] flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
                 <i data-lucide="upload-cloud" class="w-5 h-5 text-white/85"></i>
               </div>
-              <div class="text-[14px] font-medium text-white/92">Görsel seç veya sürükleyip bırak</div>
-              <div class="text-[12px] text-white/42">Tek veya çoklu PNG, JPG, WEBP, GIF — dosya adı otomatik başlık olur</div>
+              <div class="text-[14px] font-medium text-white/92">Select or drag and drop images</div>
+              <div class="text-[12px] text-white/42">Single or multiple PNG, JPG, WEBP, GIF — filename becomes the title</div>
               <input id="fileInput" type="file" accept="image/png,image/jpeg,image/webp,image/gif" multiple class="hidden" />
             </label>
 
-            <!-- Yükleme İlerleme Çubuğu -->
+            <!-- Upload Progress Bar -->
             <div id="uploadProgressWrap" class="hidden rounded-2xl bg-white/[0.04] border border-white/[0.08] p-3.5 space-y-2">
               <div class="flex items-center justify-between text-[12px]">
-                <span id="uploadProgressText" class="text-white/85 font-medium">Yükleniyor...</span>
+                <span id="uploadProgressText" class="text-white/85 font-medium">Uploading...</span>
                 <span id="uploadProgressPct" class="text-white/50 tabular-nums">0%</span>
               </div>
               <div class="h-1.5 w-full rounded-full bg-white/[0.08] overflow-hidden">
@@ -812,7 +812,7 @@
             </div>
 
             <div id="uploadPreviewWrap" class="hidden relative rounded-2xl overflow-hidden border border-white/10 bg-black/50">
-              <img id="uploadPreviewImg" src="" alt="Önizleme" class="w-full max-h-48 object-cover" />
+              <img id="uploadPreviewImg" src="" alt="Preview" class="w-full max-h-48 object-cover" />
               <div id="detectedDims" class="absolute bottom-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-black/65 backdrop-blur text-[11px] font-medium text-white/90"></div>
               <button id="clearUploadFileBtn" type="button"
                 class="tap-btn absolute top-2.5 right-2.5 w-7 h-7 rounded-full bg-black/65 hover:bg-rose-500 text-white flex items-center justify-center">
@@ -820,20 +820,20 @@
               </button>
             </div>
 
-            <input id="imageUrlInput" type="url" placeholder="Veya doğrudan görsel bağlantısı (opsiyonel)"
+            <input id="imageUrlInput" type="url" placeholder="Or enter a direct image URL (optional)"
               class="w-full h-10 px-4 rounded-xl bg-white/[0.055] border border-white/[0.085] focus:border-white/25 text-[13px] text-white placeholder-white/35 focus:outline-none focus:ring-2 focus:ring-white/10 transition" />
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <input id="titleInput" type="text" required placeholder="Başlık"
+              <input id="titleInput" type="text" required placeholder="Title"
                 class="w-full h-10 px-4 rounded-xl bg-white/[0.055] border border-white/[0.085] focus:border-white/25 text-[13px] text-white placeholder-white/35 focus:outline-none focus:ring-2 focus:ring-white/10 transition" />
               <select id="categoryInput"
                 class="w-full h-10 px-3.5 rounded-xl bg-[#191922] border border-white/[0.085] focus:border-white/25 text-[13px] text-white focus:outline-none transition">
-                <option value="Siberpunk">Siberpunk</option>
+                <option value="Cyberpunk">Cyberpunk</option>
                 <option value="Minimal">Minimal</option>
-                <option value="Uzay">Uzay</option>
-                <option value="Soyut">Soyut</option>
-                <option value="Doğa">Doğa</option>
-                <option value="Oyun">Oyun</option>
+                <option value="Space">Space</option>
+                <option value="Abstract">Abstract</option>
+                <option value="Nature">Nature</option>
+                <option value="Gaming">Gaming</option>
               </select>
             </div>
 
@@ -845,7 +845,7 @@
                 <option value="1080p">1080p Full HD</option>
                 <option value="Ultrawide">Ultrawide</option>
               </select>
-              <input id="tagsInput" type="text" placeholder="Etiketler (virgülle)"
+              <input id="tagsInput" type="text" placeholder="Tags (comma-separated)"
                 class="w-full h-10 px-4 rounded-xl bg-white/[0.055] border border-white/[0.085] focus:border-white/25 text-[13px] text-white placeholder-white/35 focus:outline-none focus:ring-2 focus:ring-white/10 transition" />
             </div>
 
@@ -853,62 +853,62 @@
               <button id="exportJsonBtn" type="button"
                 class="tap-btn h-10 px-4 rounded-full bg-white/[0.08] hover:bg-white/[0.15] text-[13px] font-medium text-white/85 inline-flex items-center gap-1.5">
                 <i data-lucide="download" class="w-3.5 h-3.5"></i>
-                <span>JSON Dışa Aktar</span>
+                <span>Export JSON</span>
               </button>
               <button id="submitUploadBtn" type="submit"
                 class="tap-btn h-10 px-6 rounded-full bg-white hover:bg-white/90 text-[13px] font-semibold text-black shadow-lg disabled:opacity-45">
-                <span id="submitUploadLabel">Yayınla</span>
+                <span id="submitUploadLabel">Publish</span>
               </button>
             </div>
           </form>
         </div>
 
-        <!-- Sekme: Yönet -->
+        <!-- Manage Tab -->
         <div id="tab-manage" class="tab-panel hidden space-y-3">
           <div class="relative">
             <i data-lucide="search" class="w-3.5 h-3.5 text-white/40 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
-            <input id="manageSearchInput" type="search" placeholder="Yönetim listesinde filtrele..."
+            <input id="manageSearchInput" type="search" placeholder="Filter library..."
               class="w-full h-9 pl-9 pr-3.5 rounded-xl bg-white/[0.05] border border-white/[0.08] focus:border-white/20 text-[12.5px] text-white placeholder-white/35 focus:outline-none transition" />
           </div>
           <div id="manageList" class="space-y-2"></div>
         </div>
 
-        <!-- Sekme: Erişim -->
+        <!-- Access Tab -->
         <div id="tab-auth" class="tab-panel hidden space-y-4">
           <div class="rounded-2xl bg-white/[0.035] border border-white/[0.08] p-3.5 flex items-start gap-3">
             <div class="w-8 h-8 rounded-xl bg-emerald-500/15 text-emerald-300 flex items-center justify-center shrink-0 mt-0.5">
               <i data-lucide="shield-check" class="w-4 h-4"></i>
             </div>
             <p class="text-[12.5px] text-white/60 leading-relaxed">
-              Canlı kütüphaneye yalnızca <strong class="text-white/90">Contents: Read and write</strong> izinli GitHub token'ı ile ekleme ve silme yapılabilir. Bilgiler yalnızca bu tarayıcıda tutulur.
+              Adding and deleting library items requires a GitHub token with <strong class="text-white/90">Contents: Read and write</strong>. Your details stay in this browser only.
             </p>
           </div>
           <form id="authForm" class="space-y-3">
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <input id="ghOwner" type="text" placeholder="Kullanıcı adı"
+              <input id="ghOwner" type="text" placeholder="Username"
                 class="w-full h-10 px-4 rounded-xl bg-white/[0.055] border border-white/[0.085] focus:border-white/25 text-[13px] text-white placeholder-white/35 focus:outline-none transition" />
-              <input id="ghRepo" type="text" placeholder="Depo adı"
+              <input id="ghRepo" type="text" placeholder="Repository name"
                 class="w-full h-10 px-4 rounded-xl bg-white/[0.055] border border-white/[0.085] focus:border-white/25 text-[13px] text-white placeholder-white/35 focus:outline-none transition" />
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <input id="ghBranch" type="text" value="main" placeholder="Dal"
+              <input id="ghBranch" type="text" value="main" placeholder="Branch"
                 class="w-full h-10 px-4 rounded-xl bg-white/[0.055] border border-white/[0.085] focus:border-white/25 text-[13px] text-white placeholder-white/35 focus:outline-none transition" />
-              <input id="ghToken" type="password" placeholder="Erişim anahtarı (Token)"
+              <input id="ghToken" type="password" placeholder="Access token"
                 class="sm:col-span-2 w-full h-10 px-4 rounded-xl bg-white/[0.055] border border-white/[0.085] focus:border-white/25 text-[13px] text-white placeholder-white/35 focus:outline-none transition" />
             </div>
             <label class="inline-flex items-center gap-2 text-[12px] text-white/65 cursor-pointer pt-1">
               <input id="ghRemember" type="checkbox" checked class="rounded bg-white/10 border-white/20 text-white" />
-              <span>Bu cihazda hatırla</span>
+              <span>Remember on this device</span>
             </label>
             <div id="ghConnectMsg" class="hidden text-[12px] px-3.5 py-2.5 rounded-xl"></div>
             <div class="flex items-center justify-between pt-1">
               <button id="ghDisconnectBtn" type="button"
                 class="hidden tap-btn h-10 px-4 rounded-full bg-rose-500/15 hover:bg-rose-500/25 text-[13px] font-medium text-rose-300">
-                Bağlantıyı Kes
+                Disconnect
               </button>
               <button id="ghConnectBtn" type="submit"
                 class="tap-btn h-10 px-6 rounded-full bg-white hover:bg-white/90 text-[13px] font-semibold text-black ml-auto shadow-lg">
-                Doğrula
+                Verify
               </button>
             </div>
           </form>
@@ -928,7 +928,7 @@
       density: 'aura_density_v1'
     };
 
-    const CATEGORIES = ['Tümü', 'Favoriler', 'Siberpunk', 'Minimal', 'Uzay', 'Soyut', 'Doğa', 'Oyun'];
+    const CATEGORIES = ['All', 'Favorites', 'Cyberpunk', 'Minimal', 'Space', 'Abstract', 'Nature', 'Gaming'];
     const DEFAULT_WALLPAPERS = [];
     const IMAGE_EXT_RE = /\.(jpe?g|png|webp|gif)$/i;
     const REDUCED_MOTION = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -942,7 +942,7 @@
     const state = {
       wallpapers: [],
       favorites: new Set(),
-      category: 'Tümü',
+      category: 'All',
       search: '',
       manageSearch: '',
       resFilter: 'all',
@@ -1037,7 +1037,7 @@
       const prevHtml = btnEl ? btnEl.innerHTML : null;
       if (btnEl) {
         btnEl.style.pointerEvents = 'none';
-        btnEl.innerHTML = `<i data-lucide="loader-2" class="w-3.5 h-3.5 spin-slow"></i><span>İndiriliyor...</span>`;
+        btnEl.innerHTML = `<i data-lucide="loader-2" class="w-3.5 h-3.5 spin-slow"></i><span>Downloading...</span>`;
         if (window.lucide) lucide.createIcons();
       }
       try {
@@ -1045,7 +1045,7 @@
           const a = document.createElement('a');
           a.href = safeUrl; a.download = filename;
           document.body.appendChild(a); a.click(); a.remove();
-          showToast('İndirme başladı', 'success');
+          showToast('Download started', 'success');
           return;
         }
         const res = await fetch(safeUrl, { cache: 'no-cache' });
@@ -1056,7 +1056,7 @@
         a.href = blobUrl; a.download = filename;
         document.body.appendChild(a); a.click(); a.remove();
         setTimeout(() => URL.revokeObjectURL(blobUrl), 2500);
-        showToast('İndirildi', 'success');
+        showToast('Downloaded', 'success');
       } catch (e) {
         const a = document.createElement('a');
         a.href = safeUrl; a.download = filename; a.target = '_blank'; a.rel = 'noopener';
@@ -1134,10 +1134,10 @@
       const row = document.getElementById('activeFiltersRow');
       const chips = [];
       if (state.resFilter !== 'all') {
-        chips.push(`<button type="button" data-clear-res="1" class="tap-btn inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-500/15 border border-sky-400/25 text-sky-200 hover:bg-sky-500/25"><span>Çözünürlük: ${escapeHtml(state.resFilter)}</span><i data-lucide="x" class="w-3 h-3"></i></button>`);
+        chips.push(`<button type="button" data-clear-res="1" class="tap-btn inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-500/15 border border-sky-400/25 text-sky-200 hover:bg-sky-500/25"><span>Resolution: ${escapeHtml(state.resFilter)}</span><i data-lucide="x" class="w-3 h-3"></i></button>`);
       }
       if (state.search.trim()) {
-        chips.push(`<button type="button" data-clear-search="1" class="tap-btn inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-violet-500/15 border border-violet-400/25 text-violet-200 hover:bg-violet-500/25"><span>Arama: "${escapeHtml(state.search.trim())}"</span><i data-lucide="x" class="w-3 h-3"></i></button>`);
+        chips.push(`<button type="button" data-clear-search="1" class="tap-btn inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-violet-500/15 border border-violet-400/25 text-violet-200 hover:bg-violet-500/25"><span>Search: "${escapeHtml(state.search.trim())}"</span><i data-lucide="x" class="w-3 h-3"></i></button>`);
       }
       if (!chips.length) {
         row.classList.add('hidden');
@@ -1162,9 +1162,9 @@
     function getFilteredWallpapers() {
       const q = state.search.trim().toLowerCase();
       let list = state.wallpapers.filter(w => {
-        if (state.category === 'Favoriler') {
+        if (state.category === 'Favorites') {
           if (!state.favorites.has(w.id)) return false;
-        } else if (state.category !== 'Tümü' && w.category !== state.category) return false;
+        } else if (state.category !== 'All' && w.category !== state.category) return false;
         if (state.resFilter !== 'all' && w.resolution !== state.resFilter) return false;
         if (q) {
           const hay = `${w.title} ${w.category} ${w.resolution} ${(w.tags || []).join(' ')}`.toLowerCase();
@@ -1173,7 +1173,7 @@
         return true;
       });
       if (state.sort === 'newest') list.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
-      else if (state.sort === 'title') list.sort((a, b) => (a.title || '').localeCompare(b.title || '', 'tr'));
+      else if (state.sort === 'title') list.sort((a, b) => (a.title || '').localeCompare(b.title || '', 'en'));
       return list;
     }
 
@@ -1279,12 +1279,12 @@
       if (!list.length) {
         grid.innerHTML = '';
         if (state.wallpapers.length === 0) {
-          emptyTitle.textContent = 'Henüz duvar kağıdı yok';
-          emptyDesc.textContent = "Kilit ikonundan GitHub'a bağlanarak veya depodaki images/ klasörüne görsel ekleyerek yayınlayabilirsin.";
+          emptyTitle.textContent = 'No wallpapers yet';
+          emptyDesc.textContent = "Connect GitHub from the lock icon or add images to the repository's images/ folder to publish.";
           resetBtn.classList.add('hidden');
         } else {
-          emptyTitle.textContent = 'Sonuç bulunamadı';
-          emptyDesc.textContent = 'Farklı bir kategori veya arama kelimesi deneyin.';
+          emptyTitle.textContent = 'No results found';
+          emptyDesc.textContent = 'Try a different category or search term.';
           resetBtn.classList.remove('hidden');
         }
         empty.classList.remove('hidden');
@@ -1307,7 +1307,7 @@
                 <div class="wp-overlay absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-black/25 flex flex-col justify-between p-3.5">
                   <div class="flex items-center justify-between">
                     <span class="res-badge px-2.5 py-1 rounded-full bg-black/50 backdrop-blur-md border border-white/15 text-[11px] font-medium text-white/95">${escapeHtml(w.resolution || 'HD')}</span>
-                    <button type="button" data-fav="${escapeHtml(w.id)}" aria-label="Favori"
+                    <button type="button" data-fav="${escapeHtml(w.id)}" aria-label="Favorite"
                       class="tap-btn relative w-8 h-8 rounded-full bg-black/50 hover:bg-black/75 backdrop-blur-md border border-white/15 flex items-center justify-center ${isFav ? 'text-rose-400' : 'text-white/90'}">
                       <i data-lucide="heart" class="w-4 h-4 ${isFav ? 'fill-rose-400' : ''}"></i>
                     </button>
@@ -1317,7 +1317,7 @@
                     <a href="${escapeHtml(safeUrl)}" download="${escapeHtml(dlName)}" data-dl-id="${escapeHtml(w.id)}"
                       class="tap-btn inline-flex items-center gap-1.5 h-8 px-3.5 rounded-full bg-white/95 hover:bg-white text-[12px] font-semibold text-black shadow-lg">
                       <i data-lucide="download" class="w-3.5 h-3.5"></i>
-                      <span>İndir</span>
+                      <span>Download</span>
                     </a>
                   </div>
                 </div>
@@ -1382,15 +1382,15 @@
         return `${w.title} ${w.category} ${w.resolution}`.toLowerCase().includes(mq);
       });
       if (!items.length) {
-        container.innerHTML = `<div class="text-[13px] text-white/40 text-center py-10">${state.wallpapers.length ? 'Eşleşen görsel yok.' : 'Koleksiyon boş.'}</div>`;
+        container.innerHTML = `<div class="text-[13px] text-white/40 text-center py-10">${state.wallpapers.length ? 'No matching images.' : 'Collection is empty.'}</div>`;
         return;
       }
       container.innerHTML = items.map(w => {
         const confirming = state.pendingDeleteId === w.id;
         const localOnly = isLocalOnlyItem(w);
         const badge = localOnly
-          ? '<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 text-[10px] font-medium"><span class="w-1 h-1 rounded-full bg-amber-300"></span>Sadece bu cihaz</span>'
-          : '<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 text-[10px] font-medium"><span class="w-1 h-1 rounded-full bg-emerald-400"></span>Yayında</span>';
+          ? '<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 text-[10px] font-medium"><span class="w-1 h-1 rounded-full bg-amber-300"></span>This device only</span>'
+          : '<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 text-[10px] font-medium"><span class="w-1 h-1 rounded-full bg-emerald-400"></span>Published</span>';
         return `
           <div class="flex items-center gap-3 p-2.5 rounded-2xl bg-white/[0.04] hover:bg-white/[0.06] border border-white/[0.07] transition">
             <img src="${escapeHtml(encodeImageUrl(w.url))}" alt="" class="w-20 h-11 rounded-xl object-cover shrink-0 bg-black/50 ring-1 ring-white/10" />
@@ -1403,12 +1403,12 @@
             </div>
             ${confirming ? `
               <div class="flex items-center gap-1.5 shrink-0">
-                <button type="button" data-confirm-del="${escapeHtml(w.id)}" class="tap-btn h-8 px-3 rounded-full bg-rose-500 hover:bg-rose-400 text-[12px] font-semibold text-white">Sil</button>
-                <button type="button" data-cancel-del="1" class="tap-btn h-8 px-3 rounded-full bg-white/[0.1] hover:bg-white/[0.18] text-[12px] text-white/80">İptal</button>
+                <button type="button" data-confirm-del="${escapeHtml(w.id)}" class="tap-btn h-8 px-3 rounded-full bg-rose-500 hover:bg-rose-400 text-[12px] font-semibold text-white">Delete</button>
+                <button type="button" data-cancel-del="1" class="tap-btn h-8 px-3 rounded-full bg-white/[0.1] hover:bg-white/[0.18] text-[12px] text-white/80">Cancel</button>
               </div>
             ` : `
               <button type="button" data-del="${escapeHtml(w.id)}" class="tap-btn h-8 px-3.5 rounded-full bg-white/[0.07] hover:bg-rose-500/20 text-[12px] font-medium text-white/75 hover:text-rose-300 shrink-0">
-                Kaldır
+                Remove
               </button>
             `}
           </div>
@@ -1428,13 +1428,13 @@
 
       if (state.gh.connected) {
         dot.classList.remove('hidden');
-        sub.textContent = `Canlı bağlı · ${state.gh.owner}/${state.gh.repo}`;
-        label.textContent = 'Yayınla';
+        sub.textContent = `Connected · ${state.gh.owner}/${state.gh.repo}`;
+        label.textContent = 'Publish';
         disc.classList.remove('hidden');
       } else {
         dot.classList.add('hidden');
-        sub.textContent = 'Yerel mod · Herkesin görmesi için Erişim sekmesinden bağlan';
-        label.textContent = 'Yerel Ekle';
+        sub.textContent = 'Local mode · Connect from Access to make it public';
+        label.textContent = 'Add Locally';
         disc.classList.add('hidden');
       }
     }
@@ -1484,8 +1484,8 @@
       deskOv.classList.toggle('hidden', mode !== 'desktop');
 
       const now = new Date();
-      const timeStr = now.toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
-      const dateStr = now.toLocaleDateString('tr-TR', { weekday: 'long', day: 'numeric', month: 'long' });
+      const timeStr = now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+      const dateStr = now.toLocaleDateString('en-US', { weekday: 'long', day: 'numeric', month: 'long' });
       document.getElementById('mockTimeLabel').textContent = timeStr;
       document.getElementById('mockDesktopTime').textContent = timeStr;
       document.getElementById('mockDateLabel').textContent = dateStr;
@@ -1598,7 +1598,7 @@
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
         reader.onload = ev => resolve(ev.target.result);
-        reader.onerror = () => reject(new Error('Dosya okunamadı'));
+        reader.onerror = () => reject(new Error('Could not read file'));
         reader.readAsDataURL(file);
       });
     }
@@ -1615,7 +1615,7 @@
     async function handleMultipleFiles(fileList) {
       const files = Array.from(fileList || []).filter(f => f && f.type.startsWith('image/'));
       if (!files.length) {
-        showToast('Lütfen PNG, JPG, WEBP veya GIF görsel seçin.', 'error');
+        showToast('Please select a PNG, JPG, WEBP, or GIF image.', 'error');
         return;
       }
       if (files.length === 1) {
@@ -1632,7 +1632,7 @@
         const uploaded = [];
         try {
           for (let i = 0; i < files.length; i++) {
-            setUploadProgress(true, `${i + 1} / ${files.length} GitHub'a yükleniyor...`, (i / (files.length + 1)) * 100);
+            setUploadProgress(true, `Uploading ${i + 1} / ${files.length} to GitHub...`, (i / (files.length + 1)) * 100);
             const file = files[i];
             const dataUrl = await readFileAsDataUrl(file);
             const { w, h } = await measureImage(dataUrl);
@@ -1660,10 +1660,10 @@
               githubPath
             });
           }
-          setUploadProgress(true, 'wallpapers.json güncelleniyor...', 92);
+          setUploadProgress(true, 'Updating wallpapers.json...', 92);
           const nextPublished = [...uploaded, ...state.wallpapers.filter(item => !isLocalOnlyItem(item))];
           await pushWallpapersJson(nextPublished);
-          setUploadProgress(true, 'Tamamlandı!', 100);
+          setUploadProgress(true, 'Complete!', 100);
           state.wallpapers = [...uploaded, ...state.wallpapers];
           if (!CATEGORIES.includes(category)) CATEGORIES.push(category);
           buildCategoryButtons();
@@ -1671,9 +1671,9 @@
           renderManageList();
           switchAdminTab('manage');
           if (window.lucide) lucide.createIcons();
-          showToast(`${uploaded.length} görsel canlıya alındı!`, 'success');
+          showToast(`${uploaded.length} wallpapers published!`, 'success');
         } catch (err) {
-          showToast(`Yükleme hatası: ${err.message}`, 'error');
+          showToast(`Upload error: ${err.message}`, 'error');
         } finally {
           setTimeout(() => setUploadProgress(false), 600);
           state.isUploading = false;
@@ -1706,12 +1706,12 @@
       switchAdminTab('manage');
       if (window.lucide) lucide.createIcons();
       document.getElementById('fileInput').value = '';
-      showToast(`${addedItems.length} görsel yerel eklendi (yayınlamak için Erişim'den bağlan)`, 'info');
+      showToast(`${addedItems.length} images added locally (connect Access to publish)`, 'info');
     }
 
     function handleFileSelected(file) {
       if (!file || !file.type.startsWith('image/')) {
-        showToast('Lütfen PNG, JPG, WEBP veya GIF görsel seçin.', 'error');
+        showToast('Please select a PNG, JPG, WEBP, or GIF image.', 'error');
         return;
       }
       state.uploadFile = file;
@@ -1755,7 +1755,7 @@
       const res = await fetch(`https://api.github.com${path}`, { ...options, headers });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) {
-        const err = new Error(data.message || `Hata (${res.status})`);
+        const err = new Error(data.message || `Error (${res.status})`);
         err.status = res.status;
         throw err;
       }
@@ -1830,7 +1830,7 @@
       const urlInput = document.getElementById('imageUrlInput').value.trim();
 
       if (!title || (!state.uploadDataUrl && !urlInput)) {
-        showToast('Başlık ve görsel gerekli.', 'error');
+        showToast('Title and image are required.', 'error');
         return;
       }
 
@@ -1843,8 +1843,8 @@
 
       try {
         if (state.gh.connected) {
-          label.textContent = 'Yükleniyor...';
-          setUploadProgress(true, 'Görsel GitHub deposuna yükleniyor...', 35);
+          label.textContent = 'Uploading...';
+          setUploadProgress(true, 'Uploading image to GitHub...', 35);
           let targetUrl = urlInput;
           if (state.uploadFile && state.uploadDataUrl) {
             const ext = getFileExt(state.uploadFile.name, 'jpg');
@@ -1859,7 +1859,7 @@
               })
             });
           }
-          setUploadProgress(true, 'wallpapers.json güncelleniyor...', 80);
+          setUploadProgress(true, 'Updating wallpapers.json...', 80);
           const newItem = {
             id, title, category, resolution,
             dimensions: state.uploadDims || 'Otomatik',
@@ -1867,9 +1867,9 @@
           };
           const nextList = [newItem, ...state.wallpapers];
           await pushWallpapersJson(nextList);
-          setUploadProgress(true, 'Yayınlandı!', 100);
+          setUploadProgress(true, 'Published!', 100);
           state.wallpapers = nextList;
-          showToast('Yayınlandı — herkes görebilir!', 'success');
+          showToast('Published — everyone can see it!', 'success');
         } else {
           const finalUrl = state.uploadDataUrl || urlInput;
           const newItem = {
@@ -1879,7 +1879,7 @@
           };
           state.wallpapers = [newItem, ...state.wallpapers];
           saveLocalWallpapers();
-          showToast("Yerel eklendi — yayınlamak için Erişim'den bağlan", 'info');
+          showToast("Added locally — connect Access to publish", 'info');
         }
         document.getElementById('uploadForm').reset();
         clearSelectedFile();
@@ -1888,7 +1888,7 @@
         switchAdminTab('manage');
         if (window.lucide) lucide.createIcons();
       } catch (err) {
-        showToast(`Hata: ${err.message}`, 'error');
+        showToast(`Error: ${err.message}`, 'error');
       } finally {
         setTimeout(() => setUploadProgress(false), 550);
         btn.disabled = false;
@@ -1906,9 +1906,9 @@
           const repoPath = target.githubPath || target.url;
           if (isRepoImagePath(repoPath)) await deleteRepoFile(repoPath, target.title);
           await pushWallpapersJson(nextList);
-          showToast('Kalıcı olarak silindi', 'success');
+          showToast('Permanently deleted', 'success');
         } else {
-          showToast('Kaldırıldı', 'info');
+          showToast('Removed', 'info');
         }
         state.wallpapers = nextList;
         state.favorites.delete(id);
@@ -1919,7 +1919,7 @@
         renderManageList();
         if (window.lucide) lucide.createIcons();
       } catch (err) {
-        showToast(`Silme hatası: ${err.message}`, 'error');
+        showToast(`Delete error: ${err.message}`, 'error');
       }
     }
 
@@ -1937,7 +1937,7 @@
       a.href = url; a.download = 'wallpapers.json';
       document.body.appendChild(a); a.click(); a.remove();
       URL.revokeObjectURL(url);
-      showToast('wallpapers.json indirildi', 'success');
+      showToast('wallpapers.json downloaded', 'success');
     }
 
     async function verifyGithubConnection(silent = false) {
@@ -1946,16 +1946,16 @@
       try {
         const info = await ghApiRequest(`/repos/${owner}/${repo}`);
         if (!info.permissions || !(info.permissions.push || info.permissions.admin)) {
-          throw new Error('Bu anahtarın yazma yetkisi yok (Contents: Read and write gerekli).');
+          throw new Error('This token lacks write access (Contents: Read and write required).');
         }
         state.gh.connected = true;
         updateAuthUI();
         if (!silent) {
           const msgEl = document.getElementById('ghConnectMsg');
           msgEl.className = 'text-[12px] px-3.5 py-2.5 rounded-xl bg-emerald-500/15 text-emerald-200 border border-emerald-500/25';
-          msgEl.textContent = `Doğrulandı · ${info.full_name} (${branch})`;
+          msgEl.textContent = `Verified · ${info.full_name} (${branch})`;
           msgEl.classList.remove('hidden');
-          showToast('Erişim doğrulandı', 'success');
+          showToast('Access verified', 'success');
         }
         return true;
       } catch (err) {
@@ -1983,7 +1983,7 @@
 
       if (!owner || !repo || !token) {
         msgEl.className = 'text-[12px] px-3.5 py-2.5 rounded-xl bg-rose-500/15 text-rose-200 border border-rose-500/25';
-        msgEl.textContent = 'Tüm alanları doldurun.';
+        msgEl.textContent = 'Fill in all fields.';
         msgEl.classList.remove('hidden');
         return;
       }
@@ -2007,7 +2007,7 @@
       if (!w) return;
       const text = `${w.title} (${w.resolution || 'HD'})`;
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(() => showToast('Kopyalandı', 'success'), () => fallbackCopy(text));
+        navigator.clipboard.writeText(text).then(() => showToast('Copied', 'success'), () => fallbackCopy(text));
       } else fallbackCopy(text);
     }
 
@@ -2015,7 +2015,7 @@
       const ta = document.createElement('textarea');
       ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
       document.body.appendChild(ta); ta.select();
-      try { document.execCommand('copy'); showToast('Kopyalandı', 'success'); } catch (e) {}
+      try { document.execCommand('copy'); showToast('Copied', 'success'); } catch (e) {}
       ta.remove();
     }
 
@@ -2032,7 +2032,7 @@
         btn.classList.toggle('text-white', active);
         btn.classList.toggle('text-white/75', !active);
       });
-      document.getElementById('filterMenuLabel').textContent = state.resFilter === 'all' ? 'Tümü' : state.resFilter;
+      document.getElementById('filterMenuLabel').textContent = state.resFilter === 'all' ? 'All' : state.resFilter;
       document.getElementById('filterActiveDot').classList.toggle('hidden', state.resFilter === 'all' && state.sort === 'newest');
     }
 
@@ -2043,8 +2043,8 @@
         .replace(/\s+/g, ' ')
         .trim()
         .split(' ')
-        .map(w => w ? w.charAt(0).toLocaleUpperCase('tr-TR') + w.slice(1) : '')
-        .join(' ') || 'Duvar Kağıdı';
+        .map(w => w ? w.charAt(0).toLocaleUpperCase('en-US') + w.slice(1) : '')
+        .join(' ') || 'Wallpaper';
     }
 
     function detectResLabel(w, h) {
@@ -2094,7 +2094,7 @@
         renderManageList();
       });
 
-      // Scroll efektleri (header cam yoğunluğu + ilerleme çizgisi + yukarı çık)
+      // Scroll effects (header density + progress line + scroll to top)
       const header = document.getElementById('siteHeader');
       const prog = document.getElementById('scrollProgress');
       const topBtn = document.getElementById('scrollTopBtn');
@@ -2113,7 +2113,7 @@
       }, { passive: true });
       topBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 
-      // Popover Menü
+      // Popover Menu
       const popBtn = document.getElementById('filterMenuBtn');
       const pop = document.getElementById('filterPopover');
       popBtn.addEventListener('click', e => { e.stopPropagation(); pop.classList.toggle('is-open'); });
@@ -2148,7 +2148,7 @@
       });
 
       document.getElementById('resetFiltersBtn').addEventListener('click', () => {
-        state.category = 'Tümü';
+        state.category = 'All';
         state.resFilter = 'all';
         state.sort = 'newest';
         syncPopoverChecks();
@@ -2157,7 +2157,7 @@
       });
 
       document.getElementById('brandBtn').addEventListener('click', () => {
-        state.category = 'Tümü';
+        state.category = 'All';
         state.resFilter = 'all';
         syncPopoverChecks();
         updateCategorySelection();
@@ -2197,7 +2197,7 @@
         if (e.target.id === 'previewModal') closePreview();
       });
 
-      // Mobilde kaydırmayla önizleme değiştirme
+      // Change preview on mobile swipe
       let touchStartX = 0;
       const frameWrap = document.getElementById('previewFrameWrap');
       frameWrap.addEventListener('touchstart', e => { touchStartX = e.changedTouches[0].clientX; }, { passive: true });
@@ -2206,7 +2206,7 @@
         if (Math.abs(dx) > 55) navigatePreview(dx < 0 ? 1 : -1);
       }, { passive: true });
 
-      // Yönetim Sheet
+      // Management Sheet
       document.getElementById('openAdminBtn').addEventListener('click', () => openAdminModal('upload'));
       document.getElementById('closeAdminBtn').addEventListener('click', closeAdminModal);
       document.getElementById('adminModal').addEventListener('click', e => {
@@ -2216,7 +2216,7 @@
         btn.addEventListener('click', () => switchAdminTab(btn.dataset.adminTab));
       });
 
-      // Yükleme
+      // Upload
       const fileInput = document.getElementById('fileInput');
       const dropZone = document.getElementById('dropZone');
       fileInput.addEventListener('change', e => handleMultipleFiles(e.target.files));
@@ -2231,7 +2231,7 @@
       document.getElementById('uploadForm').addEventListener('submit', handleUploadSubmit);
       document.getElementById('exportJsonBtn').addEventListener('click', exportWallpapersJson);
 
-      // Erişim
+      // Access
       document.getElementById('authForm').addEventListener('submit', handleAuthSubmit);
       document.getElementById('ghDisconnectBtn').addEventListener('click', () => {
         state.gh.connected = false;
@@ -2240,10 +2240,10 @@
         safeDel(STORAGE_KEYS.ghConfig);
         document.getElementById('ghConnectMsg').classList.add('hidden');
         updateAuthUI();
-        showToast('Bağlantı kesildi', 'info');
+        showToast('Disconnected', 'info');
       });
 
-      // Klavye kısayolları
+      // Keyboard shortcuts
       window.addEventListener('resize', () => {
         updateCategorySelection();
         if (document.getElementById('adminModal').classList.contains('is-open')) {
